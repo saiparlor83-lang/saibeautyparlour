@@ -5,10 +5,46 @@ import { Link } from 'react-router-dom';
 import { FaPaintbrush, FaFacebook, FaInstagram, FaWhatsapp, FaTiktok } from 'react-icons/fa6';
 import ServiceSlider from '../components/ServiceSlider';
 import GallerySlider from '../components/GallerySlider';
+import HeroSlider from '../components/HeroSlider';
 import type { ServiceSliderHandle } from '../components/ServiceSlider';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { imageUrl, videoUrl } from '../assets';
+
+const TikTokCreatorEmbed = () => {
+    const embedRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.src = 'https://www.tiktok.com/embed.js';
+        script.async = true;
+        embedRef.current?.appendChild(script);
+
+        return () => script.remove();
+    }, []);
+
+    return (
+        <div ref={embedRef} className="mx-auto mt-10 w-full max-w-[780px]">
+            <blockquote
+                className="tiktok-embed"
+                cite="https://www.tiktok.com/@saibeautyparlour"
+                data-unique-id="saibeautyparlour"
+                data-embed-type="creator"
+                style={{ maxWidth: '780px', minWidth: '288px' }}
+            >
+                <section>
+                    <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://www.tiktok.com/@saibeautyparlour?refer=creator_embed"
+                    >
+                        @saibeautyparlour
+                    </a>
+                </section>
+            </blockquote>
+        </div>
+    );
+};
 
 const StatsCounter = () => {
     const [stats, setStats] = useState({ years: 0, clients: 0, professionals: 0 });
@@ -138,75 +174,9 @@ const LandingPage = () => {
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
     const [hasInteractedWithVideo, setHasInteractedWithVideo] = useState(false);
     const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
-    const [heroSlide, setHeroSlide] = useState(0);
-    const [heroTextVisible, setHeroTextVisible] = useState(true);
-    const heroTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const serviceSliderRef = useRef<ServiceSliderHandle | null>(null);
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const videoContainerRef = useRef<HTMLDivElement | null>(null);
-
-    // Hero slider data
-    const heroSlides = [
-        {
-            image: imageUrl('parlour_frontimg.webp'),
-            mobileImage: imageUrl('parlour_frontimg-mobile.webp'),
-            alt: 'Sai Beauty Parlour',
-            heading: <>Transform <br />yourself at Sai<br />Beauty Parlour</>,
-            paragraph: 'We bring out your natural radiance with expert care and premium treatments. Step into our sanctuary and experience the transformation you deserve.',
-        },
-        {
-            image: imageUrl('team1.webp'),
-            mobileImage: imageUrl('team1-mobile.webp'),
-            alt: 'Beauty Training Courses',
-            heading: <>Master the Art of<br />Professional<br />Beauty</>,
-            paragraph: 'Enroll in our industry-leading beauty training courses. From basic techniques to advanced artistry, learn hands-on from experienced professionals in a real salon environment.',
-        },
-        {
-            image: imageUrl('training1.webp'),
-            mobileImage: imageUrl('training1-mobile.webp'),
-            alt: 'Certificate Distribution',
-            heading: <>Certified<br />Excellence in<br />Beauty</>,
-            paragraph: 'Graduate with a professionally recognized certificate that opens doors to your dream career. Our accredited programs prepare you for success in the beauty industry.',
-        },
-    ];
-
-    // Hero auto-slide with crossfade
-    useEffect(() => {
-        const startTimer = () => {
-            heroTimerRef.current = setInterval(() => {
-                setHeroTextVisible(false);
-                setTimeout(() => {
-                    setHeroSlide((prev) => (prev + 1) % heroSlides.length);
-                    setHeroTextVisible(true);
-                }, 600);
-            }, 6000);
-        };
-        startTimer();
-        return () => {
-            if (heroTimerRef.current) {
-                clearInterval(heroTimerRef.current);
-            }
-        };
-    }, []);
-
-    const goToHeroSlide = (index: number) => {
-        if (index === heroSlide) return;
-        if (heroTimerRef.current) {
-            clearInterval(heroTimerRef.current);
-        }
-        setHeroTextVisible(false);
-        setTimeout(() => {
-            setHeroSlide(index);
-            setHeroTextVisible(true);
-            heroTimerRef.current = setInterval(() => {
-                setHeroTextVisible(false);
-                setTimeout(() => {
-                    setHeroSlide((prev) => (prev + 1) % heroSlides.length);
-                    setHeroTextVisible(true);
-                }, 600);
-            }, 6000);
-        }, 600);
-    };
 
     const scrollServices = () => {
         // Since we're using Embla carousel now, we'll simulate the scroll
@@ -274,73 +244,7 @@ const LandingPage = () => {
             {/* Main Content */}
             <main className="pt-0 bg-white">
                 {/* Hero Section - Slider */}
-                <section className="relative w-full h-screen min-h-[500px] flex flex-col items-center justify-center overflow-hidden">
-                    {/* Background Images - crossfade */}
-                    {heroSlides.map((slide, idx) => (
-                        <div
-                            key={idx}
-                            className="absolute inset-0 z-0 pointer-events-none transition-opacity duration-1000 ease-in-out"
-                            style={{ opacity: heroSlide === idx ? 1 : 0 }}
-                        >
-                            <img
-                                src={slide.image}
-                                srcSet={`${slide.mobileImage} 768w, ${slide.image} 1920w`}
-                                sizes="100vw"
-                                alt={slide.alt}
-                                className="w-full h-full object-cover"
-                                loading={idx === 0 ? "eager" : "lazy"}
-                                fetchPriority={idx === 0 ? "high" : "auto"}
-                                decoding="async"
-                            />
-                            {/* Dark overlay for text readability */}
-                            <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply"></div>
-                        </div>
-                    ))}
-
-                    {/* Text Content - fade transition */}
-                    <div
-                        className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-600 ease-in-out"
-                        style={{
-                            opacity: heroTextVisible ? 1 : 0,
-                            transform: heroTextVisible ? 'translateY(0)' : 'translateY(18px)',
-                            transition: 'opacity 0.6s ease, transform 0.6s ease',
-                        }}
-                    >
-                        <div className="mb-6 w-full max-w-3xl mx-auto">
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white/90 drop-shadow-sm mb-4 leading-tight">
-                                {heroSlides[heroSlide].heading}
-                            </h1>
-                        </div>
-
-                        <p className="text-white/90 drop-shadow-sm text-base sm:text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed px-4">
-                            {heroSlides[heroSlide].paragraph}
-                        </p>
-
-                        <div className="flex justify-center items-center gap-4">
-                            <Link to={heroSlide === 1 ? "/about" : heroSlide === 2 ? "/course?enroll=true" : "/contact"} className="px-6 py-2.5 bg-white text-gray-900 text-sm font-semibold rounded-md hover:bg-gray-100 transition-colors shadow-sm">
-                                {heroSlide === 1 ? "Meet the team" : heroSlide === 2 ? "Enroll now" : "Book now"}
-                            </Link>
-                            <Link to={heroSlide === 1 ? "/gallery" : heroSlide === 2 ? "/course" : "/services/hair"} className="px-6 py-2.5 border border-white/60 text-white text-sm font-semibold rounded-md hover:bg-white/10 transition-colors">
-                                {heroSlide === 1 ? "View our work" : heroSlide === 2 ? "See courses" : "Our services"}
-                            </Link>
-                        </div>
-                    </div>
-
-                    {/* Slide Indicators */}
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-                        {heroSlides.map((_, idx) => (
-                            <button
-                                key={idx}
-                                onClick={() => goToHeroSlide(idx)}
-                                className={`transition-all duration-300 rounded-full cursor-pointer ${heroSlide === idx
-                                    ? 'w-8 h-2.5 bg-white'
-                                    : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
-                                    }`}
-                                aria-label={`Go to slide ${idx + 1}`}
-                            />
-                        ))}
-                    </div>
-                </section>
+                <HeroSlider />
             </main>
 
             {/* Welcome Section */}
@@ -692,6 +596,7 @@ const LandingPage = () => {
                             <span>TikTok</span>
                         </a>
                     </div>
+                    <TikTokCreatorEmbed />
                 </div>
             </section>
 
