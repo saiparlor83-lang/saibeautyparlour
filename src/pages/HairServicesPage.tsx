@@ -63,7 +63,7 @@ const HairServicesPage = () => {
                 {/* Hero Section */}
                 <div className="mb-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div className="text-center md:text-left">
-                        <h4 className="text-xs font-bold uppercase tracking-widest text-[#c85a9f] mb-4">Hair Care Specialist</h4>
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-[#9d356f] mb-4">Hair Care Specialist</h4>
                         <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-6 text-gray-900">Hair Styling & Care</h1>
                         <p className="text-gray-500 max-w-lg mx-auto md:mx-0 text-lg font-light leading-relaxed">
                             Transform your hair with our expert styling, cutting, coloring, and treatment services. From everyday looks to special occasions.

@@ -30,8 +30,8 @@ const Footer = () => {
                                 decoding="async"
                             />
                             <div>
-                                <p className="text-md sm:text-xl text-white whitespace-nowrap" style={{ fontFamily: 'Bricolage Grotesque, sans-serif', lineHeight: '1' }}>Sai Beauty Parlour</p>
-                                <p className="text-md sm:text-xl text-white" style={{ fontFamily: 'Bricolage Grotesque, sans-serif', lineHeight: '1.5' }}>& Training Center</p>
+                                <p className="font-serif text-md sm:text-xl text-white whitespace-nowrap" style={{ lineHeight: '1' }}>Sai Beauty Parlour</p>
+                                <p className="font-serif text-md sm:text-xl text-white" style={{ lineHeight: '1.5' }}>& Training Center</p>
                             </div>
                         </div>
                         <p className="text-xs text-gray-400 leading-relaxed">Your premier destination for professional beauty and wellness services, offering expert treatments and industry-leading training courses.</p>

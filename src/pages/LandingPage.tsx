@@ -2,14 +2,15 @@ import NavBar from '../components/NavBar';
 import Footer from '../components/Footer';
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaPaintbrush, FaFacebook, FaInstagram, FaWhatsapp, FaTiktok } from 'react-icons/fa6';
+import { FaFacebook, FaInstagram, FaWhatsapp, FaTiktok } from 'react-icons/fa6';
 import ServiceSlider from '../components/ServiceSlider';
 import GallerySlider from '../components/GallerySlider';
 import HeroSlider from '../components/HeroSlider';
+import TestimonialCarousel from '../components/TestimonialCarousel';
 import type { ServiceSliderHandle } from '../components/ServiceSlider';
 import SEO from '../components/SEO';
 import { Helmet } from 'react-helmet-async';
-import { imageUrl, videoUrl } from '../assets';
+import { imageUrl } from '../assets';
 
 const TikTokCreatorEmbed = () => {
     const embedRef = useRef<HTMLDivElement | null>(null);
@@ -24,7 +25,10 @@ const TikTokCreatorEmbed = () => {
     }, []);
 
     return (
-        <div ref={embedRef} className="mx-auto mt-10 w-full max-w-[780px]">
+        <div
+            ref={embedRef}
+            className="mx-auto mt-10 w-full max-w-[780px] rounded-[8px] border border-[#E6E2DC] bg-white p-2 sm:p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden"
+        >
             <blockquote
                 className="tiktok-embed"
                 cite="https://www.tiktok.com/@saibeautyparlour"
@@ -108,16 +112,16 @@ const StatsCounter = () => {
             <div className="w-full">
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-2 md:gap-2">
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 font-sans tracking-tighter">{stats.years}+</p>
-                        <p className="text-sm md:text-base font-serif font-bold text-gray-900">Years in business</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.years}+</p>
+                        <p className="text-sm md:text-base font-serif font-medium text-gray-900">Years in business</p>
                     </div>
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 font-sans tracking-tighter">{stats.clients.toLocaleString()}+</p>
-                        <p className="text-sm md:text-base font-serif font-bold text-gray-900">Happy clients served</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.clients.toLocaleString()}+</p>
+                        <p className="text-sm md:text-base font-serif font-medium text-gray-900">Happy clients served</p>
                     </div>
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 font-sans tracking-tighter">{stats.professionals}+</p>
-                        <p className="text-sm md:text-base font-serif font-bold text-gray-900">Skilled professionals</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.professionals}+</p>
+                        <p className="text-sm md:text-base font-serif font-medium text-gray-900">Skilled professionals</p>
                     </div>
                 </div>
             </div>
@@ -171,12 +175,7 @@ const LandingPage = () => {
         ]
     };
 
-    const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-    const [hasInteractedWithVideo, setHasInteractedWithVideo] = useState(false);
-    const [isVideoFullscreen, setIsVideoFullscreen] = useState(false);
     const serviceSliderRef = useRef<ServiceSliderHandle | null>(null);
-    const videoRef = useRef<HTMLVideoElement | null>(null);
-    const videoContainerRef = useRef<HTMLDivElement | null>(null);
 
     const scrollServices = () => {
         // Since we're using Embla carousel now, we'll simulate the scroll
@@ -185,45 +184,6 @@ const LandingPage = () => {
             serviceSliderRef.current.scrollNext();
         }
     };
-
-
-    // Video fullscreen detection
-    useEffect(() => {
-        const handleFullscreenChange = () => {
-            setIsVideoFullscreen(!!document.fullscreenElement);
-        };
-
-        document.addEventListener('fullscreenchange', handleFullscreenChange);
-        return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
-    }, []);
-
-    // Pause video when out of view
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (videoRef.current) {
-                        if (!entry.isIntersecting) {
-                            // Video is completely out of view, pause it
-                            videoRef.current.pause();
-                            setIsVideoPlaying(false);
-                        }
-                    }
-                });
-            },
-            { threshold: 0 } // Trigger when completely out of section
-        );
-
-        if (videoContainerRef.current) {
-            observer.observe(videoContainerRef.current);
-        }
-
-        return () => {
-            if (videoContainerRef.current) {
-                observer.unobserve(videoContainerRef.current);
-            }
-        };
-    }, []);
 
     return (
         <div className="min-h-screen bg-black text-white font-sans">
@@ -252,7 +212,7 @@ const LandingPage = () => {
                 <div className="content-container flex flex-col md:flex-row items-center gap-12 lg:gap-24">
                     {/* Text Content */}
                     <div className="w-full md:w-1/2 flex flex-col justify-center">
-                        <h4 className="text-sm font-bold text-gray-900 mb-4">Welcome</h4>
+                        <h4 className="text-sm font-bold uppercase tracking-wider text-gray-800 mb-4">Welcome</h4>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-6 text-gray-900 leading-tight max-w-lg">
                             Where beauty becomes
                             an art
@@ -291,8 +251,8 @@ const LandingPage = () => {
                 </div>
             </section>
 
-            {/* Services Section - full bleed white background */}
-            <section className="w-full bg-white text-black py-20 border-t border-gray-200">
+            {/* Services Section */}
+            <section className="w-full bg-[#FAF8F5] text-black py-20 border-t border-gray-200">
                 <div className="content-container">
                     <div className="text-center mb-16">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-4">Services</h4>
@@ -320,13 +280,13 @@ const LandingPage = () => {
             </section>
 
             {/* Our Gallery Section */}
-            <section className="w-full bg-gradient-to-br from-amber-50 via-white to-amber-50 text-black pt-24 sm:pt-32 pb-8 sm:pb-16 border-t border-gray-200">
+            <section className="w-full bg-white text-black pt-24 sm:pt-32 pb-8 sm:pb-16 border-t border-gray-200">
                 <div className="content-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative overflow-hidden">
                     {/* Left Text */}
                     <div className="lg:col-span-4 z-10">
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 tracking-tight text-gray-900">Our gallery</h2>
                         <p className="text-xs sm:text-sm text-gray-600 max-w-sm">
-                            A glimpse into the work we do every day at Aarfa Beauty Home.
+                            A glimpse into the work we do every day at Sai Beauty Parlour.
                         </p>
                     </div>
 
@@ -344,82 +304,10 @@ const LandingPage = () => {
             </section>
 
             {/* Testimonial & Stats Section */}
-            <section className="w-full bg-white text-black pt-20 pb-32 border-t border-gray-200">
+            <section className="w-full bg-[#FAF8F5] text-black pt-20 pb-32 border-t border-gray-200">
                 <div className="content-container">
-                    {/* Top part: Video & Quote */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center mb-12 md:mb-16">
-                        {/* Video side */}
-                        <div ref={videoContainerRef} className="relative aspect-square md:aspect-[4/5] bg-gray-200 rounded-sm overflow-hidden group">
-                            <video
-                                ref={videoRef}
-                                className={`absolute inset-0 w-full h-full ${isVideoFullscreen ? 'object-contain' : 'object-cover'} ${!hasInteractedWithVideo ? 'cursor-pointer' : ''}`}
-                                loop
-                                playsInline
-                                controls={hasInteractedWithVideo}
-                                poster={imageUrl('testimonial.webp')}
-                                onPause={() => setIsVideoPlaying(false)}
-                                onPlay={() => setIsVideoPlaying(true)}
-                                onClick={() => {
-                                    if (!hasInteractedWithVideo && videoRef.current) {
-                                        videoRef.current.play();
-                                        setIsVideoPlaying(true);
-                                        setHasInteractedWithVideo(true);
-                                    }
-                                }}
-                            >
-                                <source src={videoUrl('testimonial.mp4')} type="video/mp4" />
-                                Your browser does not support the video tag.
-                            </video>
-
-                            {/* Play Button Overlay */}
-                            <div
-                                className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ease-in-out pointer-events-none ${hasInteractedWithVideo ? 'hidden' : 'opacity-100 group-hover:bg-black/20'}`}
-                            >
-                                <div className={`w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-105 transition-transform ${hasInteractedWithVideo ? 'pointer-events-none' : 'pointer-events-auto'}`}
-                                    onClick={(e) => {
-                                        e.stopPropagation(); // to avoid double firing since parent also has onClick
-                                        if (videoRef.current) {
-                                            videoRef.current.play();
-                                            setIsVideoPlaying(true);
-                                            setHasInteractedWithVideo(true);
-                                        }
-                                    }}
-                                >
-                                    <svg className="w-5 h-5 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Quote side */}
-                        <div className="flex flex-col justify-center">
-                            {/* 5 Stars */}
-                            <div className="flex text-black mb-6 gap-1">
-                                {[...Array(5)].map((_, i) => (
-                                    <svg key={i} className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                    </svg>
-                                ))}
-                            </div>
-
-                            <h3 className="text-xl md:text-2xl lg:text-3xl font-serif font-bold text-gray-900 mb-8 leading-relaxed">
-                                "The team here knows their craft. I walked in uncertain and left feeling like the best version of myself."
-                            </h3>
-
-                            <div className="flex items-center gap-4">
-                                <div>
-                                    <p className="font-bold text-sm text-gray-900">Dr. Sandhya Bajracharya</p>
-                                    <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-0.5">Client</p>
-                                </div>
-                                <div className="h-8 w-px bg-gray-300 mx-2"></div>
-                                <div className="flex items-center gap-1.5 font-bold text-sm tracking-tight text-gray-900">
-                                    <FaPaintbrush className="w-4 h-4" />
-                                    Makeup Service
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    {/* Top part: Testimonial Video Carousel */}
+                    <TestimonialCarousel />
 
                     {/* Bottom part: Stats */}
                     <StatsCounter />
@@ -428,7 +316,7 @@ const LandingPage = () => {
 
 
             {/* Training Teaser Section */}
-            <section className="w-full bg-gradient-to-br from-amber-50 via-white to-amber-50 text-black py-20 border-t border-gray-100">
+            <section className="w-full bg-white text-black py-20 border-t border-gray-100">
                 <div className="content-container flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-24">
                     {/* Text Content */}
                     <div className="w-full md:w-1/2 flex flex-col justify-center">
@@ -465,13 +353,13 @@ const LandingPage = () => {
                     </div>
                 </div>
             </section>
-            
+
 
 
             {/* Ready to Book Section */}
-            <section className="w-full bg-gradient-to-br from-amber-50 via-white to-amber-50 text-black py-24 border-t border-gray-200">
+            <section className="w-full bg-[#FAF8F5] text-black py-24 border-t border-gray-200">
                 <div className="content-container text-center">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold mb-4 text-gray-900">Ready to book?</h2>
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 text-gray-900">Ready to book?</h2>
                     <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-sm md:text-base font-medium">
                         Schedule your appointment today and let us bring out your best.
                     </p>
@@ -488,7 +376,7 @@ const LandingPage = () => {
                     <div className="w-full aspect-video bg-zinc-800 rounded-sm overflow-hidden relative group">
                         <div className="absolute inset-0 flex items-center justify-center text-gray-500">
                             <img src={imageUrl('salon_int.jpeg')}
-                               
+
                                 sizes="100vw"
                                 alt="Sai Beauty Parlour Front View"
                                 className="absolute inset-0 w-full h-full object-cover"
@@ -571,30 +459,53 @@ const LandingPage = () => {
             </section>
 
             {/* Connect with Us Section */}
-            <section className="w-full bg-gradient-to-r from-yellow-50 to-green-50 py-16 border-t border-gray-200">
+            <section className="w-full bg-[#FAF8F5] py-20 sm:py-24 border-t border-gray-200">
                 <div className="content-container text-center">
-                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Stay Connected</h2>
-                    <p className="text-gray-600 text-base md:text-lg mb-10 max-w-2xl mx-auto">
+                    <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] tracking-tight mb-3">
+                        Stay Connected
+                    </h2>
+                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-8 max-w-[520px] mx-auto">
                         Explore our social media. Follow us to watch our team in action and view our real results.
                     </p>
 
-                    <div className="flex flex-row flex-wrap justify-center gap-2 sm:gap-4">
-                        <a href="https://www.facebook.com/saibeautiparlour.simara" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaFacebook className="w-5 h-5 sm:w-6 sm:h-6" />
-                            <span>Facebook</span>
-                        </a>
-                        <a href="https://www.instagram.com/saibeautiparlour/?hl=en" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-pink-600 hover:bg-pink-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaInstagram className="w-5 h-5 sm:w-6 sm:h-6" />
-                            <span>Instagram</span>
-                        </a>
-                        <a href="https://wa.me/9811168383" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-green-600 hover:bg-green-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaWhatsapp className="w-5 h-5 sm:w-6 sm:h-6" />
-                            <span>WhatsApp</span>
-                        </a>
-                        <a href="https://www.tiktok.com/@saibeautyparlour" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-black hover:bg-gray-800 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaTiktok className="w-5 h-5 sm:w-6 sm:h-6" />
-                            <span>TikTok</span>
-                        </a>
+                    <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-3.5">
+                        {[
+                            {
+                                name: 'Facebook',
+                                href: 'https://www.facebook.com/saibeautiparlour.simara',
+                                Icon: FaFacebook,
+                                hoverIconClass: 'group-hover:text-[#1877F2]',
+                            },
+                            {
+                                name: 'Instagram',
+                                href: 'https://www.instagram.com/saibeautiparlour/?hl=en',
+                                Icon: FaInstagram,
+                                hoverIconClass: 'group-hover:text-[#E4405F]',
+                            },
+                            {
+                                name: 'WhatsApp',
+                                href: 'https://wa.me/9811168383',
+                                Icon: FaWhatsapp,
+                                hoverIconClass: 'group-hover:text-[#25D366]',
+                            },
+                            {
+                                name: 'TikTok',
+                                href: 'https://www.tiktok.com/@saibeautyparlour',
+                                Icon: FaTiktok,
+                                hoverIconClass: 'group-hover:text-black',
+                            },
+                        ].map(({ name, href, Icon, hoverIconClass }) => (
+                            <a
+                                key={name}
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]"
+                            >
+                                <Icon className={`w-4 h-4 text-[#18181B] transition-colors duration-200 ${hoverIconClass}`} />
+                                <span>{name}</span>
+                            </a>
+                        ))}
                     </div>
                     <TikTokCreatorEmbed />
                 </div>

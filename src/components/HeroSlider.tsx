@@ -163,63 +163,64 @@ const HeroSlider = () => {
                 ref={emblaRef}
             >
                 <div className="flex h-full will-change-transform">
-                    {heroSlides.map((slide, idx) => (
-                        <div
-                            key={idx}
-                            className="relative flex-none w-full h-full flex flex-col items-center justify-center"
-                        >
-                            {/* Background Image */}
-                            <div className="absolute inset-0 z-0 pointer-events-none">
-                                <img
-                                    src={slide.image}
-                                    srcSet={`${slide.mobileImage} 768w, ${slide.image} 1920w`}
-                                    sizes="100vw"
-                                    alt={slide.alt}
-                                    className="w-full h-full object-cover"
-                                    loading="eager"
-                                    fetchPriority={idx === 0 ? 'high' : 'low'}
-                                    decoding="async"
-                                    draggable={false}
-                                />
-                                {/* Dark overlay for text readability */}
-                                <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
-                            </div>
+                    {heroSlides.map((slide, idx) => {
+                        const HeadingTag = idx === selectedIndex ? 'h1' : 'h2';
 
-                            {/* Slide Content */}
-                            <div className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6 min-[769px]:px-20">
-                                <div className="mb-6 w-full max-w-3xl mx-auto">
-                                    {idx === 0 ? (
-                                        <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white/90 drop-shadow-sm mb-4 leading-tight">
-                                            {slide.heading}
-                                        </h1>
-                                    ) : (
-                                        <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white/90 drop-shadow-sm mb-4 leading-tight">
-                                            {slide.heading}
-                                        </h2>
-                                    )}
+                        return (
+                            <div
+                                key={idx}
+                                className="relative flex-none w-full h-full flex flex-col items-center justify-center"
+                            >
+                                {/* Background Image */}
+                                <div className="absolute inset-0 z-0 pointer-events-none">
+                                    <img
+                                        src={slide.image}
+                                        srcSet={`${slide.mobileImage} 768w, ${slide.image} 1920w`}
+                                        sizes="100vw"
+                                        alt={slide.alt}
+                                        className="w-full h-full object-cover"
+                                        loading="eager"
+                                        fetchPriority={idx === 0 ? 'high' : 'low'}
+                                        decoding="async"
+                                        draggable={false}
+                                    />
+                                    {/* Dark overlay for text readability */}
+                                    <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
                                 </div>
 
-                                <p className="text-white/90 drop-shadow-sm text-base sm:text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed px-4">
-                                    {slide.paragraph}
-                                </p>
+                                {/* Slide Content */}
+                                <div className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6 min-[769px]:px-20">
+                                    <div className="mb-6 w-full max-w-3xl mx-auto">
+                                        <HeadingTag
+                                            className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4 leading-tight"
+                                            style={idx === selectedIndex ? { fontFamily: 'Playfair Display, Georgia, serif' } : undefined}
+                                        >
+                                            {slide.heading}
+                                        </HeadingTag>
+                                    </div>
 
-                                <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4">
-                                    <Link
-                                        to={slide.primaryCta.to}
-                                        className="px-6 py-2.5 bg-white text-gray-900 text-sm font-semibold rounded-md hover:bg-gray-100 transition-colors shadow-sm"
-                                    >
-                                        {slide.primaryCta.label}
-                                    </Link>
-                                    <Link
-                                        to={slide.secondaryCta.to}
-                                        className="px-6 py-2.5 border border-white/60 text-white text-sm font-semibold rounded-md hover:bg-white/10 transition-colors"
-                                    >
-                                        {slide.secondaryCta.label}
-                                    </Link>
+                                    <p className="text-white text-base sm:text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed px-4">
+                                        {slide.paragraph}
+                                    </p>
+
+                                    <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4">
+                                        <Link
+                                            to={slide.primaryCta.to}
+                                            className="px-6 py-2.5 bg-white text-gray-900 text-sm font-semibold rounded-md hover:bg-gray-100 transition-colors shadow-sm"
+                                        >
+                                            {slide.primaryCta.label}
+                                        </Link>
+                                        <Link
+                                            to={slide.secondaryCta.to}
+                                            className="px-6 py-2.5 border border-white/60 text-white text-sm font-semibold rounded-md hover:bg-white/10 transition-colors"
+                                        >
+                                            {slide.secondaryCta.label}
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
 
@@ -232,8 +233,8 @@ const HeroSlider = () => {
                         disabled={!canScrollPrev}
                         aria-label="Previous slide"
                         className={`hidden min-[769px]:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 backdrop-blur-sm border border-white/20 items-center justify-center text-white transition-all duration-200 ${canScrollPrev
-                                ? 'hover:bg-black/55 cursor-pointer opacity-100'
-                                : 'opacity-30 cursor-not-allowed'
+                            ? 'hover:bg-black/55 cursor-pointer opacity-100'
+                            : 'opacity-30 cursor-not-allowed'
                             }`}
                     >
                         <FiChevronLeft className="w-6 h-6" />
@@ -245,8 +246,8 @@ const HeroSlider = () => {
                         disabled={!canScrollNext}
                         aria-label="Next slide"
                         className={`hidden min-[769px]:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 backdrop-blur-sm border border-white/20 items-center justify-center text-white transition-all duration-200 ${canScrollNext
-                                ? 'hover:bg-black/55 cursor-pointer opacity-100'
-                                : 'opacity-30 cursor-not-allowed'
+                            ? 'hover:bg-black/55 cursor-pointer opacity-100'
+                            : 'opacity-30 cursor-not-allowed'
                             }`}
                     >
                         <FiChevronRight className="w-6 h-6" />
@@ -262,8 +263,8 @@ const HeroSlider = () => {
                         type="button"
                         onClick={() => goToSlide(idx)}
                         className={`transition-all duration-300 rounded-full cursor-pointer ${selectedIndex === idx
-                                ? 'w-8 h-2.5 bg-white'
-                                : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
+                            ? 'w-8 h-2.5 bg-white'
+                            : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
                             }`}
                         aria-label={`Go to slide ${idx + 1}`}
                         aria-current={selectedIndex === idx ? 'true' : undefined}

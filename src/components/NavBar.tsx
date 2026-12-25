@@ -13,6 +13,28 @@ const NavBar = ({ forceScrolled = false }) => {
     const [isScrolledState, setIsScrolledState] = useState(false);
 
     const isScrolled = forceScrolled || isScrolledState;
+    const isServicesActive = pathname.startsWith('/services');
+    const isDiscoverActive = pathname.startsWith('/course') || ['/gallery', '/contact'].includes(pathname);
+
+    const getDesktopLinkClass = (isActive: boolean, isGroup = false) => {
+        const colorClass = isActive
+            ? isScrolled
+                ? 'text-pink-600'
+                : 'text-pink-300'
+            : isScrolled
+                ? 'text-gray-900 hover:text-pink-600'
+                : 'text-white hover:text-pink-300';
+
+        const underlineClass = `relative py-5 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-3.5 after:h-[2px] after:w-full after:bg-current after:origin-left after:transition-transform after:duration-300 after:ease-out ${
+            isActive
+                ? 'after:scale-x-100'
+                : isGroup
+                    ? 'after:scale-x-0 group-hover:after:scale-x-100'
+                    : 'after:scale-x-0 hover:after:scale-x-100'
+        }`;
+
+        return `text-sm font-medium ${colorClass} ${underlineClass}`;
+    };
 
     // Close dropdowns when clicking outside (for touch devices)
     useEffect(() => {
@@ -77,8 +99,8 @@ const NavBar = ({ forceScrolled = false }) => {
 
                         {/* Desktop Navigation */}
                         <nav className="hidden lg:flex space-x-8 items-center">
-                            <Link to="/" className={`text-sm font-medium py-5 transition-colors ${pathname === '/' ? (isScrolled ? 'text-pink-600' : 'text-pink-300') : (isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300')}`}>Home</Link>
-                            <Link to="/about" className={`text-sm font-medium transition-colors ${pathname === '/about' ? (isScrolled ? 'text-pink-600' : 'text-pink-300') : (isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300')}`}>About us</Link>
+                            <Link to="/" className={getDesktopLinkClass(pathname === '/')}>Home</Link>
+                            <Link to="/about" className={getDesktopLinkClass(pathname === '/about')}>About us</Link>
                             <div className="relative group h-full flex items-center"
                                 onMouseEnter={() => !('ontouchstart' in window) && setIsServicesOpen(true)}
                                 onMouseLeave={() => !('ontouchstart' in window) && setIsServicesOpen(false)}>
@@ -88,7 +110,7 @@ const NavBar = ({ forceScrolled = false }) => {
                                         setIsServicesOpen((prev) => !prev);
                                         setIsResourcesOpen(false);
                                     }}
-                                    className={`text-sm font-medium transition-colors flex items-center py-5 cursor-pointer ${pathname.startsWith('/services') ? (isScrolled ? 'text-pink-600' : 'text-pink-300') : (isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300')}`}
+                                    className={`${getDesktopLinkClass(isServicesActive, true)} flex items-center cursor-pointer`}
                                 >
                                     Services
                                     <svg className={`ml-1 h-4 w-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +137,7 @@ const NavBar = ({ forceScrolled = false }) => {
                                         setIsResourcesOpen(!isResourcesOpen);
                                         setIsServicesOpen(false);
                                     }}
-                                    className={`text-sm font-medium transition-colors flex items-center py-5 cursor-pointer ${['/course', '/gallery', '/contact'].includes(pathname) ? (isScrolled ? 'text-pink-600' : 'text-pink-300') : (isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300')}`}
+                                    className={`${getDesktopLinkClass(isDiscoverActive, true)} flex items-center cursor-pointer`}
                                 >
                                     Discover
                                     <svg className={`ml-1 h-4 w-4 transition-transform ${isResourcesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
