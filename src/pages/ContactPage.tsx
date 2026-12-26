@@ -75,7 +75,7 @@ const ContactPage = () => {
                     {/* Header */}
                     <div className="text-center mb-12">
                         <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Contact Us</p>
-                        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Book Your Appointment</h2>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Book Your Appointment</h2>
                         <p className="text-gray-600 text-base max-w-2xl mx-auto">
                             Fill out the form below or reach us directly via phone or WhatsApp
                         </p>
@@ -329,7 +329,7 @@ const ContactPage = () => {
             {/* Connect with Us Section */}
             <section className="w-full bg-gradient-to-r from-yellow-50 to-green-50 py-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto text-center">
-                    <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Connect With Us</h2>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Connect With Us</h2>
                     <p className="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
                         Join our growing community on social media for daily beauty inspiration and exclusive updates
                     </p>

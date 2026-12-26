@@ -25,13 +25,12 @@ const NavBar = ({ forceScrolled = false }) => {
                 ? 'text-gray-900 hover:text-pink-600'
                 : 'text-white hover:text-pink-300';
 
-        const underlineClass = `relative py-5 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-3.5 after:h-[2px] after:w-full after:bg-current after:origin-left after:transition-transform after:duration-300 after:ease-out ${
-            isActive
-                ? 'after:scale-x-100'
-                : isGroup
-                    ? 'after:scale-x-0 group-hover:after:scale-x-100'
-                    : 'after:scale-x-0 hover:after:scale-x-100'
-        }`;
+        const underlineClass = `relative py-5 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-3.5 after:h-[2px] after:w-full after:bg-current after:origin-left after:transition-transform after:duration-300 after:ease-out ${isActive
+            ? 'after:scale-x-100'
+            : isGroup
+                ? 'after:scale-x-0 group-hover:after:scale-x-100'
+                : 'after:scale-x-0 hover:after:scale-x-100'
+            }`;
 
         return `text-sm font-medium ${colorClass} ${underlineClass}`;
     };
@@ -53,6 +52,22 @@ const NavBar = ({ forceScrolled = false }) => {
         document.addEventListener('click', handleClickOutside);
         return () => document.removeEventListener('click', handleClickOutside);
     }, []);
+
+    // Close mobile menu on Escape key
+    useEffect(() => {
+        if (!isMenuOpen) return;
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setIsMenuOpen(false);
+                setIsServicesOpen(false);
+                setIsResourcesOpen(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isMenuOpen]);
 
     // Scroll detection for transparent navbar
     useEffect(() => {
@@ -78,13 +93,13 @@ const NavBar = ({ forceScrolled = false }) => {
                 style={isScrolled ? { boxShadow: '0 4px 10px -1px rgba(0, 0, 0, 0.2)' } : {}}
             >
                 <div className="content-container">
-                    <div className="flex justify-between items-center py-2">
+                    <div className="flex justify-between items-center py-3">
                         {/* Logo Placeholder */}
                         <Link to="/" className="flex-shrink-0 flex items-center gap-2 ">
                             <img
                                 src={isScrolled ? imageUrl('sai_final_logo.png') : imageUrl('nobg_sailogo.png')}
                                 alt="Sai Beauty Logo"
-                                className="h-10 sm:h-14 w-auto transition-all duration-300"
+                                className="h-12 lg:h-15 w-auto transition-all duration-300"
                                 width={56}
                                 height={56}
                                 loading="eager"
@@ -169,6 +184,9 @@ const NavBar = ({ forceScrolled = false }) => {
                         <div className="lg:hidden flex items-center">
                             <button
                                 type="button"
+                                aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                                aria-expanded={isMenuOpen}
+                                aria-controls="mobile-navigation-drawer"
                                 onClick={() => {
                                     setIsMenuOpen((prev) => {
                                         const next = !prev;
@@ -179,7 +197,7 @@ const NavBar = ({ forceScrolled = false }) => {
                                         return next;
                                     });
                                 }}
-                                className={`transition-colors focus:outline-none ${isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300'}`}
+                                className={`cursor-pointer transition-colors focus:outline-none ${isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300'}`}
                             >
                                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     {isMenuOpen ? (
@@ -194,133 +212,147 @@ const NavBar = ({ forceScrolled = false }) => {
                 </div>
 
                 {/* Backdrop for Mobile Menu */}
-                {isMenuOpen && (
-                    <div
-                        className="lg:hidden fixed inset-0 bg-black/30 z-30"
-                        onClick={() => setIsMenuOpen(false)}
-                    />
-                )}
+                <div
+                    aria-hidden="true"
+                    className={`lg:hidden fixed inset-0 bg-black/30 z-30 transition-opacity duration-300 ease-out ${isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                        }`}
+                    onClick={() => {
+                        setIsMenuOpen(false);
+                        setIsServicesOpen(false);
+                        setIsResourcesOpen(false);
+                    }}
+                />
 
                 {/* Mobile Navigation Menu */}
-                {isMenuOpen && (
-                    <div className="lg:hidden fixed top-0 right-0 w-[300px] h-screen bg-white border-l border-gray-200 text-gray-900 overflow-y-auto z-40">
-                        {/* Close Button */}
-                        <div className="flex justify-end p-4 border-b border-gray-200">
+                <div
+                    id="mobile-navigation-drawer"
+                    aria-hidden={!isMenuOpen}
+                    className={`lg:hidden fixed top-0 right-0 w-[300px] h-screen bg-white border-l border-gray-200 text-gray-900 overflow-y-auto z-40 shadow-2xl will-change-[translate] transition-[translate,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isMenuOpen
+                        ? 'translate-x-0 visible pointer-events-auto'
+                        : 'translate-x-full invisible pointer-events-none'
+                        }`}
+                >
+                    {/* Close Button */}
+                    <div className="flex justify-end p-4 border-b border-gray-200">
+                        <button
+                            type="button"
+                            aria-label="Close navigation menu"
+                            onClick={() => {
+                                setIsMenuOpen(false);
+                                setIsServicesOpen(false);
+                                setIsResourcesOpen(false);
+                            }}
+                            className="text-gray-900 hover:text-pink-600 transition-colors cursor-pointer"
+                        >
+                            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                        <Link to="/" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-3 px-3 py-2 text-base font-medium rounded-md transition-colors ${pathname === '/' ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}>
+                            <FiHome className="w-5 h-5" />
+                            <span>Home</span>
+                        </Link>
+                        <Link to="/about" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-3 px-3 py-2 text-base font-medium rounded-md transition-colors ${pathname === '/about' ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}>
+                            <FiInfo className="w-5 h-5" />
+                            <span>About us</span>
+                        </Link>
+                        <div className="px-3 py-1 space-y-1 dropdown-container">
                             <button
                                 type="button"
-                                onClick={() => setIsMenuOpen(false)}
-                                className="text-gray-900 hover:text-pink-600 transition-colors cursor-pointer"
+                                onClick={() => {
+                                    setIsServicesOpen((prev) => !prev);
+                                    setIsResourcesOpen(false);
+                                }}
+                                className={`w-full flex justify-between items-center py-2 text-base font-medium rounded-md px-3 -ml-3 transition-colors cursor-pointer ${pathname.startsWith('/services') ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}
                             >
-                                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                <span className="flex items-center gap-3">
+                                    <FiShoppingBag className="w-5 h-5" />
+                                    <span>Services</span>
+                                </span>
+                                <svg className={`h-4 w-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                 </svg>
                             </button>
+                            {isServicesOpen && (
+                                <div className="ml-3 mt-1 space-y-1">
+                                    <Link to="/services/hair" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/hair' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FiScissors className="w-4 h-4" />
+                                        <span>Hair Styling & Care</span>
+                                    </Link>
+                                    <Link to="/services/skincare" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/skincare' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FiDroplet className="w-4 h-4" />
+                                        <span>Skincare Treatments</span>
+                                    </Link>
+                                    <Link to="/services/makeup" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/makeup' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FaPaintbrush className="w-4 h-4" />
+                                        <span>Makeup Application</span>
+                                    </Link>
+                                    <Link to="/services/nails-spa" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/nails-spa' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FaSpa className="w-4 h-4" />
+                                        <span>Nails & Spa Services</span>
+                                    </Link>
+                                    <Link to="/services/wedding" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/wedding' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FaRing className="w-4 h-4" />
+                                        <span>Wedding Packages</span>
+                                    </Link>
+                                </div>
+                            )}
+                        </div>
+                        <div className="px-3 py-1 space-y-1 dropdown-container">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsResourcesOpen((prev) => !prev);
+                                    setIsServicesOpen(false);
+                                }}
+                                className={`w-full flex justify-between items-center py-2 text-base font-medium rounded-md px-3 -ml-3 transition-colors cursor-pointer ${['/course', '/gallery', '/contact'].includes(pathname) ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}
+                            >
+                                <span className="flex items-center gap-3">
+                                    <FiSearch className="w-5 h-5" />
+                                    <span>Discover</span>
+                                </span>
+                                <svg className={`h-4 w-4 transition-transform ${isResourcesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            {isResourcesOpen && (
+                                <div className="ml-3 mt-1 space-y-1">
+                                    <Link to="/course" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/course' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FaGraduationCap className="w-4 h-4" />
+                                        <span>Courses</span>
+                                    </Link>
+                                    <Link to="/gallery" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/gallery' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FiImage className="w-4 h-4" />
+                                        <span>Gallery</span>
+                                    </Link>
+                                    <Link to="/contact" onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/contact' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
+                                        <FiPhone className="w-4 h-4" />
+                                        <span>Contact</span>
+                                    </Link>
+                                </div>
+                            )}
                         </div>
 
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                            <Link to="/" className={`flex items-center gap-3 px-3 py-2 text-base font-medium rounded-md transition-colors ${pathname === '/' ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}>
-                                <FiHome className="w-5 h-5" />
-                                <span>Home</span>
+                        <div className="mt-4 flex gap-2 border-t border-gray-200 px-3 pt-4">
+                            <Link
+                                to="/contact"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="flex-1 border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50"
+                            >
+                                Book
                             </Link>
-                            <Link to="/about" className={`flex items-center gap-3 px-3 py-2 text-base font-medium rounded-md transition-colors ${pathname === '/about' ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}>
-                                <FiInfo className="w-5 h-5" />
-                                <span>About us</span>
-                            </Link>
-                            <div className="px-3 py-1 space-y-1 dropdown-container">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setIsServicesOpen((prev) => !prev);
-                                        setIsResourcesOpen(false);
-                                    }}
-                                    className={`w-full flex justify-between items-center py-2 text-base font-medium rounded-md px-3 -ml-3 transition-colors cursor-pointer ${pathname.startsWith('/services') ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}
-                                >
-                                    <span className="flex items-center gap-3">
-                                        <FiShoppingBag className="w-5 h-5" />
-                                        <span>Services</span>
-                                    </span>
-                                    <svg className={`h-4 w-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                {isServicesOpen && (
-                                    <div className="ml-3 mt-1 space-y-1">
-                                        <Link to="/services/hair" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/hair' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FiScissors className="w-4 h-4" />
-                                            <span>Hair Styling & Care</span>
-                                        </Link>
-                                        <Link to="/services/skincare" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/skincare' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FiDroplet className="w-4 h-4" />
-                                            <span>Skincare Treatments</span>
-                                        </Link>
-                                        <Link to="/services/makeup" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/makeup' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FaPaintbrush className="w-4 h-4" />
-                                            <span>Makeup Application</span>
-                                        </Link>
-                                        <Link to="/services/nails-spa" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/nails-spa' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FaSpa className="w-4 h-4" />
-                                            <span>Nails & Spa Services</span>
-                                        </Link>
-                                        <Link to="/services/wedding" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/services/wedding' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FaRing className="w-4 h-4" />
-                                            <span>Wedding Packages</span>
-                                        </Link>
-                                    </div>
-                                )}
-                            </div>
-                            <div className="px-3 py-1 space-y-1 dropdown-container">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setIsResourcesOpen((prev) => !prev);
-                                        setIsServicesOpen(false);
-                                    }}
-                                    className={`w-full flex justify-between items-center py-2 text-base font-medium rounded-md px-3 -ml-3 transition-colors cursor-pointer ${['/course', '/gallery', '/contact'].includes(pathname) ? 'text-pink-600 bg-pink-50' : 'text-gray-900 hover:bg-gray-100'}`}
-                                >
-                                    <span className="flex items-center gap-3">
-                                        <FiSearch className="w-5 h-5" />
-                                        <span>Discover</span>
-                                    </span>
-                                    <svg className={`h-4 w-4 transition-transform ${isResourcesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                                {isResourcesOpen && (
-                                    <div className="ml-3 mt-1 space-y-1">
-                                        <Link to="/course" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/course' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FaGraduationCap className="w-4 h-4" />
-                                            <span>Courses</span>
-                                        </Link>
-                                        <Link to="/gallery" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/gallery' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FiImage className="w-4 h-4" />
-                                            <span>Gallery</span>
-                                        </Link>
-                                        <Link to="/contact" className={`flex items-center gap-2 px-3 py-1.5 text-sm rounded-md transition-colors ${pathname === '/contact' ? 'text-pink-600 bg-pink-50 font-medium' : 'text-gray-700 hover:bg-gray-100 hover:text-pink-600'}`}>
-                                            <FiPhone className="w-4 h-4" />
-                                            <span>Contact</span>
-                                        </Link>
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="mt-4 flex gap-2 border-t border-gray-200 px-3 pt-4">
-                                <Link
-                                    to="/contact"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="flex-1 border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50"
-                                >
-                                    Book
-                                </Link>
-                                <a
-                                    href="tel:+9779811168383"
-                                    className="flex-1 bg-pink-600 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-pink-700"
-                                >
-                                    Call
-                                </a>
-                            </div>
+                            <a
+                                href="tel:+9779811168383"
+                                className="flex-1 bg-pink-600 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-pink-700"
+                            >
+                                Call
+                            </a>
                         </div>
                     </div>
-                )}
+                </div>
             </header>
         </>
     );

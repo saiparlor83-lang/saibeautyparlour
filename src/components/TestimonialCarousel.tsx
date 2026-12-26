@@ -17,10 +17,10 @@ export interface TestimonialVideoItem {
     videoSrc: string;
     posterSrc: string;
     clientName: string;
-    clientRole: string;
+    clientRole?: string;
     service: string;
-    quote: string;
-    rating: number;
+    quote?: string;
+    rating?: number;
 }
 
 /**
@@ -38,6 +38,20 @@ export const testimonialVideos: TestimonialVideoItem[] = [
         quote: 'The team here knows their craft. I walked in uncertain and left feeling like the best version of myself.',
         rating: 5,
     },
+    {
+        id: 'testimonial-2',
+        videoSrc: videoUrl('testimonial2.mp4'),
+        posterSrc: imageUrl('testimonial.webp'),
+        clientName: 'Client Testimonial 2',
+        service: 'Beauty Service',
+    },
+    {
+        id: 'testimonial-3',
+        videoSrc: videoUrl('testimonial3.mp4'),
+        posterSrc: imageUrl('testimonial.webp'),
+        clientName: 'Client Testimonial 3',
+        service: 'Beauty Service',
+    },
 ];
 
 interface TestimonialCarouselProps {
@@ -46,13 +60,13 @@ interface TestimonialCarouselProps {
 
 const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselProps) => {
     const sectionRef = useRef<HTMLDivElement | null>(null);
+    const itemsRef = useRef(items);
+    itemsRef.current = items;
+
     const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
     const pauseButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-    const [canScrollPrev, setCanScrollPrev] = useState(false);
-    const [canScrollNext, setCanScrollNext] = useState(false);
     const [playingId, setPlayingId] = useState<string | null>(null);
     const [isMuted, setIsMuted] = useState(false);
     const [fullscreenId, setFullscreenId] = useState<string | null>(null);
@@ -61,14 +75,13 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
     const activeItem = items[selectedIndex] ?? items[0];
 
     const [emblaRef, emblaApi] = useEmblaCarousel({
-        loop: false,
+        loop: true,
         align: 'start',
-        containScroll: 'trimSnaps',
         skipSnaps: false,
         dragFree: false,
+        containScroll: false,
         slidesToScroll: 1,
-        duration: 20,
-        watchDrag: true,
+        duration: 30,
     });
 
     const pauseAllVideos = useCallback((exceptId?: string) => {
@@ -87,26 +100,19 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
     useEffect(() => {
         if (!emblaApi) return;
 
-        const updateCarouselState = () => {
+        const onSelect = () => {
             const nextIndex = emblaApi.selectedScrollSnap();
             setSelectedIndex(nextIndex);
-            setScrollSnaps(emblaApi.scrollSnapList());
-            setCanScrollPrev(emblaApi.canScrollPrev());
-            setCanScrollNext(emblaApi.canScrollNext());
-
-            const activeSlideId = items[nextIndex]?.id;
-            pauseAllVideos(activeSlideId);
+            pauseAllVideos(itemsRef.current[nextIndex]?.id);
         };
 
-        emblaApi.on('select', updateCarouselState);
-        emblaApi.on('reInit', updateCarouselState);
-        updateCarouselState();
+        emblaApi.on('select', onSelect);
+        onSelect();
 
         return () => {
-            emblaApi.off('select', updateCarouselState);
-            emblaApi.off('reInit', updateCarouselState);
+            emblaApi.off('select', onSelect);
         };
-    }, [emblaApi, items, pauseAllVideos]);
+    }, [emblaApi, pauseAllVideos]);
 
     // Sync fullscreen state when native fullscreen enters/exits
     useEffect(() => {
@@ -147,21 +153,21 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
     }, [pauseAllVideos]);
 
     const scrollPrev = useCallback(() => {
-        if (!emblaApi || !emblaApi.canScrollPrev()) return;
+        if (!emblaApi) return;
         emblaApi.scrollPrev();
     }, [emblaApi]);
 
     const scrollNext = useCallback(() => {
-        if (!emblaApi || !emblaApi.canScrollNext()) return;
+        if (!emblaApi) return;
         emblaApi.scrollNext();
     }, [emblaApi]);
 
     const goToSlide = useCallback(
         (index: number) => {
-            if (!emblaApi || index === selectedIndex) return;
+            if (!emblaApi) return;
             emblaApi.scrollTo(index);
         },
-        [emblaApi, selectedIndex]
+        [emblaApi]
     );
 
     const handlePlay = useCallback(
@@ -250,33 +256,38 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-3">
                     Client Stories
                 </h4>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-gray-900 leading-tight mb-6">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
                     Loved by our clients
                 </h2>
 
-                {/* 5 Stars */}
-                <div
-                    className="flex text-gray-900 mb-5 gap-1"
-                    aria-label={`${activeItem.rating} out of 5 stars`}
-                >
-                    {Array.from({ length: activeItem.rating }).map((_, i) => (
-                        <svg key={i} className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                    ))}
-                </div>
+                {activeItem.rating !== undefined && (
+                    <div
+                        className="flex text-gray-900 mb-5 gap-1"
+                        aria-label={`${activeItem.rating} out of 5 stars`}
+                    >
+                        {Array.from({ length: activeItem.rating }).map((_, i) => (
+                            <svg key={i} className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                        ))}
+                    </div>
+                )}
 
-                <blockquote className="text-xl md:text-2xl font-serif font-bold text-gray-900 mb-8 leading-relaxed">
-                    "{activeItem.quote}"
-                </blockquote>
+                {activeItem.quote && (
+                    <blockquote className="text-xl md:text-2xl font-serif font-bold text-gray-900 mb-8 leading-relaxed">
+                        "{activeItem.quote}"
+                    </blockquote>
+                )}
 
                 {/* Client & Service Attribution */}
                 <div className="flex items-center gap-4 mb-8">
                     <div>
                         <p className="font-bold text-sm text-gray-900">{activeItem.clientName}</p>
-                        <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-0.5">
-                            {activeItem.clientRole}
-                        </p>
+                        {activeItem.clientRole && (
+                            <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-0.5">
+                                {activeItem.clientRole}
+                            </p>
+                        )}
                     </div>
                     <div className="h-8 w-px bg-gray-300 mx-2" />
                     <div className="flex items-center gap-1.5 font-bold text-sm tracking-tight text-gray-900">
@@ -291,10 +302,10 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
                         <button
                             type="button"
                             onClick={scrollPrev}
-                            disabled={!canScrollPrev}
+                            disabled={!hasMultiple}
                             aria-label="Previous testimonial"
                             className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
-                                canScrollPrev
+                                hasMultiple
                                     ? 'border-gray-300 text-gray-900 hover:bg-gray-50 hover:border-gray-400 cursor-pointer'
                                     : 'border-gray-200 text-gray-300 cursor-not-allowed'
                             }`}
@@ -304,10 +315,10 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
                         <button
                             type="button"
                             onClick={scrollNext}
-                            disabled={!canScrollNext}
+                            disabled={!hasMultiple}
                             aria-label="Next testimonial"
                             className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
-                                canScrollNext
+                                hasMultiple
                                     ? 'border-gray-300 text-gray-900 hover:bg-gray-50 hover:border-gray-400 cursor-pointer'
                                     : 'border-gray-200 text-gray-300 cursor-not-allowed'
                             }`}
@@ -319,20 +330,20 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
                     <div className="flex items-center gap-4">
                         {/* Pagination Dots */}
                         <div className="flex items-center gap-2" role="tablist" aria-label="Testimonial slides">
-                            {(scrollSnaps.length > 0 ? scrollSnaps : [0]).map((_, idx) => (
+                            {items.map((_, idx) => (
                                 <button
                                     key={idx}
                                     type="button"
                                     role="tab"
                                     onClick={() => goToSlide(idx)}
-                                    disabled={items.length <= 1}
+                                    disabled={!hasMultiple}
                                     aria-label={`View testimonial ${idx + 1}`}
                                     aria-selected={selectedIndex === idx}
                                     className={`h-2 rounded-full transition-all duration-300 ${
                                         selectedIndex === idx
                                             ? 'w-6 bg-gray-900'
                                             : 'w-2 bg-gray-300 hover:bg-gray-500 cursor-pointer'
-                                    } ${items.length <= 1 ? 'cursor-default' : ''}`}
+                                    } ${!hasMultiple ? 'cursor-default' : ''}`}
                                 />
                             ))}
                         </div>
@@ -345,13 +356,13 @@ const TestimonialCarousel = ({ items = testimonialVideos }: TestimonialCarouselP
             </div>
 
             {/* Right Column: Vertical Video Carousel */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
                 <div
                     ref={emblaRef}
-                    className={`overflow-hidden ${hasMultiple ? 'cursor-grab active:cursor-grabbing' : ''}`}
+                    className={`relative overflow-hidden w-full ${hasMultiple ? 'cursor-grab active:cursor-grabbing' : ''}`}
                 >
                     <div
-                        className={`flex will-change-transform ${
+                        className={`flex ${
                             !hasMultiple ? 'justify-center lg:justify-end' : ''
                         }`}
                     >

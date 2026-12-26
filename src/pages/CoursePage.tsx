@@ -220,10 +220,10 @@ const CoursePage = () => {
         url="https://saibeautyparlour.com/courses"
       />
       {/* Header */}
-      <NavBar forceScrolled={true} />
+      <NavBar />
 
 
-      <main className="pt-16">
+      <main>
         {/* ========== HERO SECTION ========== */}
         <section className="relative w-full min-h-[75vh] flex flex-col justify-center items-center py-20 overflow-hidden">
           <div className="absolute inset-0 z-0">
@@ -237,15 +237,11 @@ const CoursePage = () => {
               fetchPriority="high"
               decoding="async"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/75"></div>
+            <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
           </div>
 
           <div className="relative z-10 w-full max-w-5xl mx-auto px-4 flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pink-600/30 backdrop-blur-md border border-pink-500/40 text-pink-100 text-xs font-semibold uppercase tracking-wider mb-8">
-              Master Professional Beauty Skills
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
               Master Professional <br className="hidden sm:block" />Beauty Skills with Expert Training
             </h1>
 
@@ -253,19 +249,19 @@ const CoursePage = () => {
               Hands-on practical training inside our working salon | Certified programs with real career support
             </p>
 
-            <div className="flex flex-row gap-3 justify-center">
+            <div className="flex flex-wrap items-center gap-3 justify-center">
               <button
                 onClick={() => {
                   document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-6 py-3.5 bg-white text-gray-900 font-semibold text-sm rounded-lg border border-gray-900 hover:bg-gray-100 transition-all uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                className="whitespace-nowrap px-6 py-2.5 bg-white text-gray-900 font-semibold text-sm rounded-lg border border-gray-900 hover:bg-gray-100 transition-all uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <FiSearch className="w-4 h-4" />
                 <span>Browse Courses</span>
               </button>
               <button
                 onClick={() => openWhatsApp("Hi, I'm interested in your beauty training programs. Please share details.")}
-                className="px-6 py-3.5 bg-pink-600 text-white font-semibold text-sm rounded-lg border border-pink-600 hover:bg-pink-700 transition-all uppercase tracking-wider cursor-pointer"
+                className="whitespace-nowrap px-6 py-2.5 bg-pink-600 text-white font-semibold text-sm rounded-lg border border-pink-600 hover:bg-pink-700 transition-all uppercase tracking-wider cursor-pointer"
               >
                 Contact Us
               </button>
@@ -277,7 +273,7 @@ const CoursePage = () => {
         <section className="w-full py-16 bg-white border-b border-gray-100">
           <div className="content-container">
             <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-3 text-gray-900">Why Choose Our Beauty Academy</h2>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">Why Choose Our Beauty Academy</h2>
               <p className="text-gray-600 text-sm font-light max-w-xl mx-auto">Warm, inviting training with a focus on real-world skills and career growth</p>
             </div>
 
@@ -362,7 +358,7 @@ const CoursePage = () => {
                 <div className="space-y-6">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-xl font-serif font-bold text-gray-900">Filters</h3>
+                      <h3 className="text-xl font-bold text-gray-900">Filters</h3>
                       {hasActiveFilters && (
                         <button
                           onClick={resetFilters}
@@ -472,7 +468,7 @@ const CoursePage = () => {
               <div className="flex-1 w-full">
                 {/* Section Header */}
                 <div className="mb-6 pb-2 border-b-2 border-black flex items-baseline justify-between">
-                  <h2 className="text-3xl font-serif font-bold text-gray-900">
+                  <h2 className="text-3xl font-bold text-gray-900">
                     Results ({filteredCourses.length})
                   </h2>
                 </div>
@@ -549,7 +545,7 @@ const CoursePage = () => {
                               <p><span className="font-normal text-gray-300">Duration:</span> {course.duration}</p>
                             </div>
 
-                            <h3 className="text-xl font-bold font-serif text-white tracking-wide leading-tight pt-1">
+                            <h3 className="text-xl font-bold text-white tracking-wide leading-tight pt-1">
                               {course.title}
                             </h3>
 
@@ -597,7 +593,7 @@ const CoursePage = () => {
         <section className="w-full py-20 bg-white border-t border-b border-gray-100">
           <div className="content-container">
             <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-3 text-gray-900">Gallery – Training in Action</h2>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">Gallery – Training in Action</h2>
               <p className="text-gray-600 text-sm font-light">Real moments from our training sessions and student achievements</p>
             </div>
 
@@ -623,7 +619,7 @@ const CoursePage = () => {
         <section className="w-full py-20 bg-gray-50">
           <div className="content-container">
             <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-3 text-gray-900">Meet Our Trainers</h2>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">Meet Our Trainers</h2>
               <p className="text-gray-600 text-sm font-light">Expert instructors with years of industry experience</p>
             </div>
 
@@ -642,7 +638,7 @@ const CoursePage = () => {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-1 font-serif">{trainer.name}</h3>
+                    <h3 className="text-xl font-bold text-gray-900 mb-1">{trainer.name}</h3>
                     <p className="text-xs text-pink-600 font-bold mb-1 uppercase tracking-wider">{trainer.role}</p>
                     <p className="text-xs text-gray-500 font-light mb-3">Experience: {trainer.exp}</p>
                     <p className="text-xs text-gray-700 font-light leading-relaxed">{trainer.bio}</p>
@@ -657,7 +653,7 @@ const CoursePage = () => {
         <section className="w-full py-20 bg-white">
           <div className="content-container">
             <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-3 text-gray-900">What Our Students Say</h2>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">What Our Students Say</h2>
               <p className="text-gray-600 text-sm font-light">Genuine testimonials from our graduates</p>
             </div>
 

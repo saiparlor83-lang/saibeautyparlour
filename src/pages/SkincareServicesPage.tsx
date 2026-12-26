@@ -29,7 +29,7 @@ const SkincareServicesPage = () => {
                 <div className="mb-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div className="text-center md:text-left">
                         <h4 className="text-xs font-bold uppercase tracking-widest text-[#9d356f] mb-4">Skin Care Expert</h4>
-                        <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-6 text-gray-900">Skincare Treatments</h1>
+                        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">Skincare Treatments</h1>
                         <p className="text-gray-500 max-w-lg mx-auto md:mx-0 text-lg font-light leading-relaxed">
                             Rejuvenate and nourish your skin with our professional facial treatments and advanced skincare therapies.
                         </p>
@@ -53,7 +53,7 @@ const SkincareServicesPage = () => {
 
                 {/* Services List */}
                 <div className="border-t border-gray-200 pt-16">
-                    <h2 className="text-3xl font-serif font-bold text-black mb-12 text-center">Our Skincare Services</h2>
+                    <h2 className="text-3xl font-bold text-black mb-12 text-center">Our Skincare Services</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
                         {skincareServices.map((service, idx) => (
                             <div key={idx} className="group flex flex-col items-start justify-start border-b border-transparent hover:border-gray-200 pb-4 transition-colors">
@@ -69,7 +69,7 @@ const SkincareServicesPage = () => {
 
                 {/* CTA Section */}
                 <div className="mt-24 pt-16 border-t border-gray-200 text-center">
-                    <h2 className="text-2xl font-serif font-bold mb-6">Ready for radiant skin?</h2>
+                    <h2 className="text-2xl font-bold mb-6">Ready for radiant skin?</h2>
                     <Link to="/contact" className="inline-block px-4 sm:px-8 py-3.5 sm:py-3 bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wide rounded-sm transition-colors whitespace-nowrap">
                         Book Skincare Appointment
                     </Link>

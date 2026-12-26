@@ -485,7 +485,7 @@ export default function CourseDetail() {
                     <p><span className="font-normal text-gray-300">Duration:</span> {item.duration}</p>
                   </div>
 
-                  <h3 className="text-lg font-bold font-serif text-white tracking-wide leading-tight pt-1">
+                  <h3 className="text-lg font-bold text-white tracking-wide leading-tight pt-1">
                     {item.title}
                   </h3>
 

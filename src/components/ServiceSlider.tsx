@@ -153,7 +153,7 @@ const ServiceSlider = React.forwardRef<ServiceSliderHandle>((_props, ref) => {
                                 decoding="async"
                             />
                         </div>
-                        <h3 className="text-2xl font-serif font-bold mb-3 text-gray-900 group-hover:text-pink-600 transition-colors">{service.title}</h3>
+                        <h3 className="text-2xl font-bold mb-3 text-gray-900 group-hover:text-pink-600 transition-colors">{service.title}</h3>
                         <p className="text-gray-600 text-sm leading-relaxed px-4">
                             {service.description}
                         </p>

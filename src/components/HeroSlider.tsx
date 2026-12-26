@@ -192,7 +192,7 @@ const HeroSlider = () => {
                                 <div className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6 min-[769px]:px-20">
                                     <div className="mb-6 w-full max-w-3xl mx-auto">
                                         <HeadingTag
-                                            className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4 leading-tight"
+                                            className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight"
                                             style={idx === selectedIndex ? { fontFamily: 'Playfair Display, Georgia, serif' } : undefined}
                                         >
                                             {slide.heading}

@@ -105,7 +105,7 @@ const StatsCounter = () => {
     return (
         <div className="flex flex-col gap-6 lg:gap-8 mt-8" ref={statsRef}>
             <div className="w-full max-w-2xl">
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
                     Years of beauty, countless transformations
                 </h2>
             </div>
@@ -213,7 +213,7 @@ const LandingPage = () => {
                     {/* Text Content */}
                     <div className="w-full md:w-1/2 flex flex-col justify-center">
                         <h4 className="text-sm font-bold uppercase tracking-wider text-gray-800 mb-4">Welcome</h4>
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-6 text-gray-900 leading-tight max-w-lg">
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl mb-6 text-gray-900 leading-tight max-w-lg">
                             Where beauty becomes
                             an art
                         </h2>
@@ -252,11 +252,11 @@ const LandingPage = () => {
             </section>
 
             {/* Services Section */}
-            <section className="w-full bg-[#FAF8F5] text-black py-20 border-t border-gray-200">
+            <section className="w-full bg-white text-black py-20 border-t border-gray-200">
                 <div className="content-container">
                     <div className="text-center mb-16">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-4">Services</h4>
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-6 text-gray-900">What we do best for you</h2>
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">What we do best for you</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
                             At Sai Beauty Parlour, we understand that beauty is personal. Each service is tailored to bring out your best self.
                         </p>
@@ -284,7 +284,7 @@ const LandingPage = () => {
                 <div className="content-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative overflow-hidden">
                     {/* Left Text */}
                     <div className="lg:col-span-4 z-10">
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 tracking-tight text-gray-900">Our gallery</h2>
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-gray-900">Our gallery</h2>
                         <p className="text-xs sm:text-sm text-gray-600 max-w-sm">
                             A glimpse into the work we do every day at Sai Beauty Parlour.
                         </p>
@@ -304,7 +304,7 @@ const LandingPage = () => {
             </section>
 
             {/* Testimonial & Stats Section */}
-            <section className="w-full bg-[#FAF8F5] text-black pt-20 pb-32 border-t border-gray-200">
+            <section className="w-full bg-white text-black pt-20 pb-32 border-t border-gray-200">
                 <div className="content-container">
                     {/* Top part: Testimonial Video Carousel */}
                     <TestimonialCarousel />
@@ -320,7 +320,7 @@ const LandingPage = () => {
                 <div className="content-container flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-24">
                     {/* Text Content */}
                     <div className="w-full md:w-1/2 flex flex-col justify-center">
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif mb-6 text-gray-900 leading-tight">
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl mb-6 text-gray-900 leading-tight">
                             Master the Art with<br />
                             Sai Beauty Training
                         </h2>
@@ -353,45 +353,11 @@ const LandingPage = () => {
                     </div>
                 </div>
             </section>
-
-
-
-            {/* Ready to Book Section */}
-            <section className="w-full bg-[#FAF8F5] text-black py-24 border-t border-gray-200">
-                <div className="content-container text-center">
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 text-gray-900">Ready to book?</h2>
-                    <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-sm md:text-base font-medium">
-                        Schedule your appointment today and let us bring out your best.
-                    </p>
-                    <div className="flex justify-center items-center gap-4 mb-16">
-                        <Link to="/contact" className="px-6 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded transition-colors tracking-wide">
-                            Book now
-                        </Link>
-                        <button className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-900 text-xs font-bold rounded transition-colors tracking-wide cursor-pointer">
-                            Call us
-                        </button>
-                    </div>
-
-                    {/* Image Placeholder */}
-                    <div className="w-full aspect-video bg-zinc-800 rounded-sm overflow-hidden relative group">
-                        <div className="absolute inset-0 flex items-center justify-center text-gray-500">
-                            <img src={imageUrl('salon_int.jpeg')}
-
-                                sizes="100vw"
-                                alt="Sai Beauty Parlour Front View"
-                                className="absolute inset-0 w-full h-full object-cover"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </section>
             {/* FAQs Section */}
             <section className="w-full bg-white text-black py-24 border-t border-gray-200">
                 <div className="content-container flex flex-col items-center">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 text-gray-900">FAQs</h2>
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900">FAQs</h2>
                         <p className="text-gray-600 max-w-2xl mx-auto text-sm font-medium">
                             Find answers to common questions about our services and salon.
                         </p>
@@ -449,7 +415,7 @@ const LandingPage = () => {
                     </div>
 
                     <div className="text-center flex flex-col items-center">
-                        <h3 className="text-2xl font-serif font-bold text-gray-900 mb-2">Still have questions?</h3>
+                        <h3 className="text-2xl font-bold text-gray-900 mb-2">Still have questions?</h3>
                         <p className="text-gray-600 text-[11px] mb-6">Reach out to us anytime.</p>
                         <Link to="/contact" className="px-6 py-2 border border-gray-300 rounded text-xs font-semibold hover:bg-gray-50 hover:border-gray-400 text-gray-800 transition-colors">
                             Contact us
@@ -458,10 +424,42 @@ const LandingPage = () => {
                 </div>
             </section>
 
-            {/* Connect with Us Section */}
-            <section className="w-full bg-[#FAF8F5] py-20 sm:py-24 border-t border-gray-200">
+            {/* Ready to Book Section */}
+            <section className="w-full bg-white text-black py-24 border-t border-gray-200">
                 <div className="content-container text-center">
-                    <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] tracking-tight mb-3">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900">Ready to book?</h2>
+                    <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-sm md:text-base font-medium">
+                        Schedule your appointment today and let us bring out your best.
+                    </p>
+                    <div className="flex justify-center items-center gap-4 mb-16">
+                        <Link to="/contact" className="px-6 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded transition-colors tracking-wide">
+                            Book now
+                        </Link>
+                        <button className="px-6 py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-900 text-xs font-bold rounded transition-colors tracking-wide cursor-pointer">
+                            Call us
+                        </button>
+                    </div>
+
+                    {/* Image Placeholder */}
+                    <div className="w-full aspect-video bg-zinc-800 rounded-sm overflow-hidden relative group">
+                        <div className="absolute inset-0 flex items-center justify-center text-gray-500">
+                            <img src={imageUrl('salon_int.jpeg')}
+
+                                sizes="100vw"
+                                alt="Sai Beauty Parlour Front View"
+                                className="absolute inset-0 w-full h-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Connect with Us Section */}
+            <section className="w-full bg-white py-20 sm:py-24 border-t border-gray-200">
+                <div className="content-container text-center">
+                    <h2 className="text-3xl sm:text-4xl font-bold text-[#18181B] tracking-tight mb-3">
                         Stay Connected
                     </h2>
                     <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-8 max-w-[520px] mx-auto">

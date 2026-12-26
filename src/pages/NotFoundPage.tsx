@@ -13,7 +13,7 @@ export default function NotFoundPage() {
       />
       <NavBar forceScrolled={true} />
       <div className="pt-40 pb-20 px-4 text-center max-w-lg mx-auto flex-grow flex flex-col justify-center items-center">
-        <h1 className="text-5xl font-bold font-serif mb-4 text-[#d6006e]">404</h1>
+        <h1 className="text-5xl font-bold mb-4 text-[#d6006e]">404</h1>
         <h2 className="text-2xl font-semibold mb-2">Page Not Found</h2>
         <p className="text-gray-400 text-sm mb-8">
           Sorry, the page you are looking for might have been removed, had its name changed, or is temporarily unavailable.

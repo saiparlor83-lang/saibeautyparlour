@@ -23,7 +23,7 @@ const Footer = () => {
                             <img
                                 src={imageUrl('nobg_sailogo.png')}
                                 alt="Sai Beauty Logo"
-                                className="h-12 sm:h-16 w-auto"
+                                className="h-12 lg:h-20 w-auto"
                                 width={64}
                                 height={64}
                                 loading="lazy"

@@ -36,7 +36,7 @@ const AboutPage = () => {
                                 About Us
                             </span>
 
-                            <h1 className="mt-2 mb-6 text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight text-gray-900">
+                            <h1 className="mt-2 mb-6 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-gray-900">
                                 Our Story & Vision
                             </h1>
 
@@ -78,7 +78,7 @@ const AboutPage = () => {
                                 Our Journey
                             </span>
 
-                            <h2 className="mt-2 mb-6 text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-gray-900 leading-tight">
+                            <h2 className="mt-2 mb-6 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
                                 Where tradition meets innovation
                             </h2>
                         </div>
@@ -115,7 +115,7 @@ const AboutPage = () => {
                             Our Promise
                         </span>
 
-                        <h2 className="mt-2 text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-gray-900">
+                        <h2 className="mt-2 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
                             Our Commitment to Excellence
                         </h2>
 
@@ -157,7 +157,7 @@ const AboutPage = () => {
                                     {item.number}
                                 </span>
 
-                                <h3 className="mb-2 text-xl font-serif font-bold text-gray-900">
+                                <h3 className="mb-2 text-xl font-bold text-gray-900">
                                     {item.title}
                                 </h3>
 
@@ -195,7 +195,7 @@ const AboutPage = () => {
                                 Founder & Visionary
                             </span>
 
-                            <h2 className="mt-1 mb-1 text-3xl md:text-4xl font-serif font-bold text-gray-900">
+                            <h2 className="mt-1 mb-1 text-3xl md:text-4xl font-bold text-gray-900">
                                 Sanu Lama
                             </h2>
 
@@ -276,7 +276,7 @@ const AboutPage = () => {
                                 Our Work
                             </span>
 
-                            <h2 className="mt-2 text-3xl md:text-4xl font-serif font-bold text-gray-900">
+                            <h2 className="mt-2 text-3xl md:text-4xl font-bold text-gray-900">
                                 The Sanctuary & Academy Treatments
                             </h2>
 
@@ -355,7 +355,7 @@ const AboutPage = () => {
                                     Testimonials
                                 </span>
 
-                                <h2 className="mt-2 mb-4 text-3xl md:text-4xl font-serif font-bold text-gray-900">
+                                <h2 className="mt-2 mb-4 text-3xl md:text-4xl font-bold text-gray-900">
                                     What Our Clients & Students Say
                                 </h2>
 
@@ -441,7 +441,7 @@ const AboutPage = () => {
                 <section className="w-full bg-gradient-to-br from-amber-50 via-white to-amber-50 py-20 text-center border-t border-gray-200">
                     <div className="content-container">
 
-                        <h2 className="mb-4 text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-gray-900">
+                        <h2 className="mb-4 text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
                             Ready to begin your beauty journey?
                         </h2>
 

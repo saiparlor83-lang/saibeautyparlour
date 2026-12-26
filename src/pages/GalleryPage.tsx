@@ -136,11 +136,11 @@ const Gallery = () => {
                 url="https://saibeautyparlour.com/gallery"
             />
             {/* Header */}
-            <NavBar forceScrolled={true} />
+            <NavBar />
 
 
             {/* Main Content */}
-            <main className="pt-16 min-h-screen">
+            <main className="min-h-screen">
                 {/* Hero */}
                 <section className="relative w-full h-[70vh] min-h-[500px] bg-stone-900 flex items-center justify-start overflow-hidden">
                     <div className="absolute inset-0 bg-stone-800">
@@ -156,7 +156,7 @@ const Gallery = () => {
                         />
                     </div>
                     {/* Dark Overlay */}
-                    <div className="absolute inset-0 bg-black/40"></div>
+                    <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
 
                     <div className="relative z-10 content-container">
                         <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight">Gallery</h1>
@@ -231,7 +231,7 @@ const Gallery = () => {
                             {/* See More on Social Media Section */}
                             <section className="w-full bg-gradient-to-r from-yellow-50 to-green-50 py-16 px-4 sm:px-6 lg:px-8 rounded-lg mt-16">
                                 <div className="max-w-4xl mx-auto text-center">
-                                    <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                                         {activeCategory === 'MOT' ? 'Relive Our Special Moments' : 'See More of Our Services'}
                                     </h3>
                                     <p className="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
