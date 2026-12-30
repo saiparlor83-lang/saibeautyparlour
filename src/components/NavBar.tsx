@@ -200,11 +200,27 @@ const NavBar = ({ forceScrolled = false }) => {
                                 className={`cursor-pointer transition-colors focus:outline-none ${isScrolled ? 'text-gray-900 hover:text-pink-600' : 'text-white hover:text-pink-300'}`}
                             >
                                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    {isMenuOpen ? (
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                    ) : (
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                                    )}
+                                    <path
+                                        className={`origin-center transition-[translate,rotate] duration-200 motion-reduce:transition-none ${isMenuOpen ? 'translate-y-[6px] rotate-45' : ''}`}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M4 6h16"
+                                    />
+                                    <path
+                                        className={`transition-opacity duration-150 motion-reduce:transition-none ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M4 12h16"
+                                    />
+                                    <path
+                                        className={`origin-center transition-[translate,rotate] duration-200 motion-reduce:transition-none ${isMenuOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M4 18h16"
+                                    />
                                 </svg>
                             </button>
                         </div>

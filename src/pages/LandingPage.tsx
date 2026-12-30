@@ -55,16 +55,24 @@ const StatsCounter = () => {
     const statsRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+        let intervalId: number | undefined;
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const duration = 2000;
+                        const finalStats = { years: 15, clients: 5000, professionals: 8 };
+                        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                            setStats(finalStats);
+                            observer.unobserve(entry.target);
+                            return;
+                        }
+
+                        const duration = 900;
                         const steps = 60;
                         const stepDuration = duration / steps;
                         const startTime = Date.now();
 
-                        const interval = setInterval(() => {
+                        intervalId = window.setInterval(() => {
                             const elapsed = Date.now() - startTime;
                             const progress = Math.min(elapsed / duration, 1);
 
@@ -75,12 +83,8 @@ const StatsCounter = () => {
                             });
 
                             if (progress >= 1) {
-                                clearInterval(interval);
-                                setStats({
-                                    years: 15,
-                                    clients: 5000,
-                                    professionals: 8,
-                                });
+                                window.clearInterval(intervalId);
+                                setStats(finalStats);
                             }
                         }, stepDuration);
 
@@ -96,6 +100,9 @@ const StatsCounter = () => {
         }
 
         return () => {
+            if (intervalId !== undefined) {
+                window.clearInterval(intervalId);
+            }
             if (statsRef.current) {
                 observer.unobserve(statsRef.current);
             }
@@ -112,15 +119,15 @@ const StatsCounter = () => {
             <div className="w-full">
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-2 md:gap-2">
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.years}+</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter tabular-nums">{stats.years}+</p>
                         <p className="text-sm md:text-base font-serif font-medium text-gray-900">Years in business</p>
                     </div>
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.clients.toLocaleString()}+</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter tabular-nums">{stats.clients.toLocaleString()}+</p>
                         <p className="text-sm md:text-base font-serif font-medium text-gray-900">Happy clients served</p>
                     </div>
                     <div className="border-l-[1px] border-gray-200 pl-6 md:pl-8 py-2 flex flex-col justify-center">
-                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter">{stats.professionals}+</p>
+                        <p className="text-4xl md:text-5xl font-medium text-gray-900 mb-3 font-sans tracking-tighter tabular-nums">{stats.professionals}+</p>
                         <p className="text-sm md:text-base font-serif font-medium text-gray-900">Skilled professionals</p>
                     </div>
                 </div>

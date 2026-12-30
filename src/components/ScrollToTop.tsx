@@ -51,7 +51,7 @@ export default function ScrollToTop() {
       sessionStorage.removeItem(`scroll_pos_${pathname}`);
       window.scrollTo({
         top: 0,
-        behavior: "instant",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
       return;
     }

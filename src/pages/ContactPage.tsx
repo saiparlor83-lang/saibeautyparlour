@@ -334,21 +334,21 @@ const ContactPage = () => {
                         Join our growing community on social media for daily beauty inspiration and exclusive updates
                     </p>
 
-                    <div className="flex flex-row flex-wrap justify-center gap-2 sm:gap-4">
-                        <a href="https://www.facebook.com/saibeautiparlour.simara" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaFacebook className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-3.5">
+                        <a href="https://www.facebook.com/saibeautiparlour.simara" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                            <FaFacebook className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-[#1877F2]" />
                             <span>Facebook</span>
                         </a>
-                        <a href="https://www.instagram.com/saibeautiparlour/?hl=en" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-pink-600 hover:bg-pink-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaInstagram className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <a href="https://www.instagram.com/saibeautiparlour/?hl=en" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                            <FaInstagram className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-[#E4405F]" />
                             <span>Instagram</span>
                         </a>
-                        <a href="https://wa.me/9811168383" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-green-600 hover:bg-green-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaWhatsapp className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <a href="https://wa.me/9811168383" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                            <FaWhatsapp className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-[#25D366]" />
                             <span>WhatsApp</span>
                         </a>
-                        <a href="https://www.tiktok.com/@saibeautyparlour" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-black hover:bg-gray-800 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                            <FaTiktok className="w-5 h-5 sm:w-6 sm:h-6" />
+                        <a href="https://www.tiktok.com/@saibeautyparlour" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                            <FaTiktok className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-black" />
                             <span>TikTok</span>
                         </a>
                     </div>

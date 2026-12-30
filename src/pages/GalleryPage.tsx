@@ -1,6 +1,6 @@
 import NavBar from '../components/NavBar';
 import Footer from '../components/Footer';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { FaFacebook, FaInstagram, FaTiktok } from 'react-icons/fa6';
 import SEO from '../components/SEO';
 import { imageUrl } from '../assets';
@@ -9,9 +9,12 @@ const Gallery = () => {
     const [activeCategory, setActiveCategory] = useState<string | null>(null);
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [slideDirection, setSlideDirection] = useState<'none' | 'next' | 'previous'>('none');
     const [touchStart, setTouchStart] = useState<number | null>(null);
     const [touchEnd, setTouchEnd] = useState<number | null>(null);
     const [imageAspectRatio, setImageAspectRatio] = useState<number | null>(null);
+    const lightboxImageRef = useRef<HTMLImageElement>(null);
+    const imageAnimationRef = useRef<Animation | null>(null);
 
     // Categories Data
     const categories = [
@@ -47,6 +50,41 @@ const Gallery = () => {
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
 
+    useLayoutEffect(() => {
+        const image = lightboxImageRef.current;
+        if (
+            !lightboxOpen ||
+            slideDirection === 'none' ||
+            !image ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return;
+        }
+
+        const previousAnimation = imageAnimationRef.current;
+        const computedStyle = window.getComputedStyle(image);
+        const currentX = previousAnimation && computedStyle.transform !== 'none'
+            ? new DOMMatrixReadOnly(computedStyle.transform).m41
+            : (slideDirection === 'next' ? 24 : -24) *
+                (window.getComputedStyle(document.documentElement).direction === 'rtl' ? -1 : 1);
+        const currentOpacity = previousAnimation ? Number(computedStyle.opacity) : 0.75;
+        previousAnimation?.cancel();
+
+        const animation = image.animate(
+            [
+                { transform: `translateX(${currentX}px)`, opacity: currentOpacity },
+                { transform: 'translateX(0)', opacity: 1 },
+            ],
+            { duration: 180, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' }
+        );
+        imageAnimationRef.current = animation;
+        animation.onfinish = () => {
+            if (imageAnimationRef.current === animation) {
+                imageAnimationRef.current = null;
+            }
+        };
+    }, [currentImageIndex, lightboxOpen, slideDirection]);
+
     // Handle keyboard navigation
     useEffect(() => {
         const handleKeyPress = (e: KeyboardEvent) => {
@@ -67,21 +105,26 @@ const Gallery = () => {
 
     const openLightbox = (index: number) => {
         setCurrentImageIndex(index);
+        setSlideDirection('none');
         setLightboxOpen(true);
     };
 
     const closeLightbox = () => {
+        imageAnimationRef.current?.cancel();
+        imageAnimationRef.current = null;
         setLightboxOpen(false);
     };
 
     const goToNextImage = () => {
         if (!activeData) return;
+        setSlideDirection('next');
         const nextIndex = (currentImageIndex + 1) % activeData.images.length;
         setCurrentImageIndex(nextIndex);
     };
 
     const goToPreviousImage = () => {
         if (!activeData) return;
+        setSlideDirection('previous');
         const prevIndex = currentImageIndex === 0 ? activeData.images.length - 1 : currentImageIndex - 1;
         setCurrentImageIndex(prevIndex);
     };
@@ -160,7 +203,7 @@ const Gallery = () => {
 
                     <div className="relative z-10 content-container">
                         <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight">Gallery</h1>
-                        <p className="text-lg md:text-xl text-gray-200 font-medium">Gallery / Photos of Sai Beauty Parlour</p>
+                        <p className="text-lg md:text-xl text-gray-200 font-medium">Gallery / Sai Beauty Parlour &amp; Training Center</p>
                     </div>
                 </section>
 
@@ -241,17 +284,17 @@ const Gallery = () => {
                                         }
                                     </p>
 
-                                    <div className="flex flex-row flex-wrap justify-center gap-2 sm:gap-4">
-                                        <a href="https://www.facebook.com/saibeautiparlour.simara" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                                            <FaFacebook className="w-5 h-5 sm:w-6 sm:h-6" />
+                                    <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-3.5">
+                                        <a href="https://www.facebook.com/saibeautiparlour.simara" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                                            <FaFacebook className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-[#1877F2]" />
                                             <span>Facebook</span>
                                         </a>
-                                        <a href="https://www.instagram.com/saibeautiparlour/?hl=en" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-pink-600 hover:bg-pink-700 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                                            <FaInstagram className="w-5 h-5 sm:w-6 sm:h-6" />
+                                        <a href="https://www.instagram.com/saibeautiparlour/?hl=en" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                                            <FaInstagram className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-[#E4405F]" />
                                             <span>Instagram</span>
                                         </a>
-                                        <a href="https://www.tiktok.com/@saibeautyparlour" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 sm:py-3 bg-black hover:bg-gray-800 rounded-lg transition-all duration-300 transform hover:scale-105 text-white font-semibold text-xs sm:text-sm whitespace-nowrap">
-                                            <FaTiktok className="w-5 h-5 sm:w-6 sm:h-6" />
+                                        <a href="https://www.tiktok.com/@saibeautyparlour" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2.5 px-5 py-2.5 bg-white text-[#18181B] border border-[rgba(24,24,27,0.14)] hover:border-[rgba(24,24,27,0.35)] rounded-[6px] shadow-[0_1px_2px_rgba(24,24,27,0.05)] text-sm font-medium whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]">
+                                            <FaTiktok className="w-4 h-4 text-[#18181B] transition-colors duration-200 group-hover:text-black" />
                                             <span>TikTok</span>
                                         </a>
                                     </div>
@@ -309,6 +352,7 @@ const Gallery = () => {
                             onTouchEnd={handleTouchEnd}
                         >
                             <img
+                                ref={lightboxImageRef}
                                 src={imageUrl(activeData.images[currentImageIndex])}
                                 alt={`${activeData.title} ${currentImageIndex + 1}`}
                                 onLoad={handleImageLoad}

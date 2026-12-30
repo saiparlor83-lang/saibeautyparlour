@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { courseData } from "../data/CourseData";
 import NavBar from "../components/NavBar";
@@ -22,6 +22,39 @@ export default function CourseDetail() {
   const course = slug ? courseData[slug] : undefined;
   const [activeTab, setActiveTab] = useState(TAB_KEYS.ABOUT);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [tabIndicator, setTabIndicator] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    if (!tabs) return;
+
+    const updateIndicator = () => {
+      const activeButton = tabRefs.current.get(activeTab);
+      if (!activeButton) return;
+
+      const tabsRect = tabs.getBoundingClientRect();
+      const buttonRect = activeButton.getBoundingClientRect();
+      setTabIndicator({
+        x: buttonRect.left - tabsRect.left,
+        y: buttonRect.top - tabsRect.top,
+        width: buttonRect.width,
+        height: buttonRect.height,
+      });
+    };
+
+    updateIndicator();
+    const observer = new ResizeObserver(updateIndicator);
+    observer.observe(tabs);
+    tabRefs.current.forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, [activeTab]);
 
   if (!course) {
     return (
@@ -126,24 +159,42 @@ export default function CourseDetail() {
       {/* ================= TABS BAR (BOXED TAB DESIGN MATCHING INSPIRATION) ================= */}
       <nav className="sticky top-16 z-20 bg-white border-b border-gray-300 shadow-xs">
         <div className="content-container py-3">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div ref={tabsRef} className="relative flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {tabIndicator && (
+              <span
+                aria-hidden="true"
+                className="absolute z-0 bg-black transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none"
+                style={{
+                  left: 0,
+                  top: 0,
+                  width: tabIndicator.width,
+                  height: tabIndicator.height,
+                  transform: `translate(${tabIndicator.x}px, ${tabIndicator.y}px)`,
+                }}
+              />
+            )}
             {Object.values(TAB_KEYS).map((tab) => {
               const isActive = activeTab === tab;
 
               return (
                 <button
                   key={tab}
+                  ref={(button) => {
+                    if (button) tabRefs.current.set(tab, button);
+                    else tabRefs.current.delete(tab);
+                  }}
                   onClick={() => setActiveTab(tab)}
                   className={`
+                    relative z-10
                     px-3.5 py-2
                     text-xs sm:text-sm
                     font-bold
                     whitespace-nowrap
                     cursor-pointer
-                    border transition-colors
+                    border border-transparent transition-colors
                     ${isActive
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-gray-900 border-gray-400 hover:bg-gray-100"
+                      ? "text-white"
+                      : "text-gray-900 hover:bg-gray-100"
                     }
                   `}
                 >
@@ -492,7 +543,6 @@ export default function CourseDetail() {
                   {/* CTA Button */}
                   <Link
                     to={`/courses/${item.slug}`}
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     className="w-full mt-3 py-2.5 bg-[#2d2d2d] hover:bg-black text-white font-semibold text-xs uppercase tracking-widest transition-all border border-gray-700 hover:border-white flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Learn More</span>

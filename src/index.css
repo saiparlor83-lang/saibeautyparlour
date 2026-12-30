@@ -10,6 +10,23 @@ body {
   font-family: var(--font-sans);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  a[href] {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    transition-property: transform, background-color, border-color;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:not(:disabled):active,
+  a[href]:active {
+    transform: translateZ(0) scale(0.985);
+    transition-duration: 75ms;
+  }
+}
+
 h1 {
   font-family: var(--font-display);
   font-weight: 800;

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import Footer from '../components/Footer';
@@ -37,6 +37,9 @@ const CoursePage = () => {
   const [sortBy, setSortBy] = useState('A to Z');
   const [visibleCount, setVisibleCount] = useState(9);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const courseResultsRef = useRef<HTMLDivElement>(null);
+  const previousCoursePositions = useRef<Map<string, { left: number; top: number }> | null>(null);
+  const courseAnimations = useRef(new Map<string, Animation>());
 
   // Derive complete course list directly from CourseData.ts (Single Source of Truth)
   const allCourses = Object.values(courseData);
@@ -108,6 +111,52 @@ const CoursePage = () => {
 
   const visibleCourses = useMemo(() => filteredCourses.slice(0, visibleCount), [filteredCourses, visibleCount]);
 
+  const captureCoursePositions = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const positions = new Map<string, { left: number; top: number }>();
+    courseResultsRef.current?.querySelectorAll<HTMLElement>('[data-course-motion-key]').forEach((element) => {
+      const key = element.dataset.courseMotionKey;
+      const rect = element.getBoundingClientRect();
+      if (key && rect.width && rect.height) {
+        positions.set(key, { left: rect.left, top: rect.top });
+      }
+    });
+    previousCoursePositions.current = positions;
+  };
+
+  useLayoutEffect(() => {
+    const previousPositions = previousCoursePositions.current;
+    previousCoursePositions.current = null;
+    if (!previousPositions || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    courseResultsRef.current?.querySelectorAll<HTMLElement>('[data-course-motion-key]').forEach((element) => {
+      const key = element.dataset.courseMotionKey;
+      const previousPosition = key ? previousPositions.get(key) : undefined;
+      if (!key || !previousPosition) return;
+
+      const rect = element.getBoundingClientRect();
+      const x = previousPosition.left - rect.left;
+      const y = previousPosition.top - rect.top;
+      if (x === 0 && y === 0) return;
+
+      courseAnimations.current.get(key)?.cancel();
+      const animation = element.animate(
+        [
+          { transform: `translate(${x}px, ${y}px)` },
+          { transform: 'translate(0, 0)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' }
+      );
+      courseAnimations.current.set(key, animation);
+      animation.onfinish = () => {
+        if (courseAnimations.current.get(key) === animation) {
+          courseAnimations.current.delete(key);
+        }
+      };
+    });
+  }, [visibleCourses]);
+
   // Reset all filters helper
   const resetFilters = () => {
     setSelectedCourseType('All');
@@ -133,8 +182,8 @@ const CoursePage = () => {
     },
     {
       icon: <FiStar className="w-8 h-8" />,
-      title: "Experienced beauticians as trainers",
-      desc: "Learn from 8-12+ years of industry experience"
+      title: "Experienced instructor",
+      desc: "Learn from 15+ years of industry experience"
     },
     {
       icon: <FiActivity className="w-8 h-8" />,
@@ -153,52 +202,13 @@ const CoursePage = () => {
     }
   ];
 
-  // Trainers
-  const trainers = [
-    {
-      name: "Sanu Lama",
-      role: "Owner & Lead Trainer",
-      exp: "15+ years",
-      bio: "Specialist in bridal and fashion makeup with international experience.",
-      image: imageUrl('sanu1.jpg')
-    },
-    {
-      name: "Priya Sharma",
-      role: "Hair Styling Specialist",
-      exp: "10+ years",
-      bio: "Expert in precision cutting and color techniques. Trained at international salons.",
-      image: imageUrl('parlour_frontimg.jpeg')
-    },
-    {
-      name: "Meera Kapoor",
-      role: "Skincare & Facial Expert",
-      exp: "8+ years",
-      bio: "Certified aesthetician specializing in advanced facial therapies.",
-      image: imageUrl('sai3.jpg')
-    }
-  ];
-
-  // Testimonials
-  const testimonials = [
-    {
-      name: "Priya Sharma",
-      role: "Basic Beautician Graduate",
-      text: "This course completely transformed my skills. The hands-on practice gave me confidence to start freelancing immediately.",
-      rating: 5
-    },
-    {
-      name: "Neha Kapoor",
-      role: "Advanced Course Graduate",
-      text: "The practical focus helped me understand client handling so much better. Placed within 2 weeks!",
-      rating: 5
-    },
-    {
-      name: "Anjali Mishra",
-      role: "Diploma Graduate",
-      text: "Six months felt like the perfect duration. The certificate opened doors to premium salons.",
-      rating: 5
-    }
-  ];
+  const instructor = {
+    name: "Sanu Lama",
+    role: "Business Owner & Instructor",
+    exp: "15+ years",
+    bio: "Specialist in bridal and fashion makeup with international experience.",
+    image: imageUrl('sanu1.jpg')
+  };
 
   // Gallery Items
   const galleryItems = [
@@ -225,47 +235,30 @@ const CoursePage = () => {
 
       <main>
         {/* ========== HERO SECTION ========== */}
-        <section className="relative w-full min-h-[75vh] flex flex-col justify-center items-center py-20 overflow-hidden">
-          <div className="absolute inset-0 z-0">
+        <section className="relative flex h-[70vh] min-h-[500px] w-full items-center justify-start overflow-hidden bg-stone-900">
+          <div className="absolute inset-0 bg-stone-800">
             <img
               src={imageUrl('parlour_frontimg.webp')}
               srcSet={`${imageUrl('parlour_frontimg-mobile.webp')} 768w, ${imageUrl('parlour_frontimg.webp')} 1920w`}
               sizes="100vw"
               alt="Beauty Training Academy"
-              className="w-full h-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               loading="eager"
               fetchPriority="high"
               decoding="async"
             />
-            <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
           </div>
 
-          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 flex flex-col items-center text-center">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-              Master Professional <br className="hidden sm:block" />Beauty Skills with Expert Training
+          <div className="absolute inset-0 bg-gray-900/50 mix-blend-multiply" />
+
+          <div className="content-container relative z-10">
+            <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-7xl">
+              Our Courses
             </h1>
 
-            <p className="text-gray-200 text-base sm:text-lg max-w-2xl mx-auto mb-10 font-light leading-relaxed">
-              Hands-on practical training inside our working salon | Certified programs with real career support
+            <p className="mb-4 text-lg font-medium text-gray-200 md:text-xl">
+              Courses / Sai Beauty Parlour &amp; Training Center
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 justify-center">
-              <button
-                onClick={() => {
-                  document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="whitespace-nowrap px-6 py-2.5 bg-white text-gray-900 font-semibold text-sm rounded-lg border border-gray-900 hover:bg-gray-100 transition-all uppercase tracking-wider flex items-center gap-2 cursor-pointer"
-              >
-                <FiSearch className="w-4 h-4" />
-                <span>Browse Courses</span>
-              </button>
-              <button
-                onClick={() => openWhatsApp("Hi, I'm interested in your beauty training programs. Please share details.")}
-                className="whitespace-nowrap px-6 py-2.5 bg-pink-600 text-white font-semibold text-sm rounded-lg border border-pink-600 hover:bg-pink-700 transition-all uppercase tracking-wider cursor-pointer"
-              >
-                Contact Us
-              </button>
-            </div>
           </div>
         </section>
 
@@ -327,7 +320,11 @@ const CoursePage = () => {
                   <span className="text-xs uppercase font-bold text-gray-500 tracking-wider whitespace-nowrap">Sort By</span>
                   <select
                     value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
+                    onChange={(e) => {
+                      if (e.target.value === sortBy) return;
+                      captureCoursePositions();
+                      setSortBy(e.target.value);
+                    }}
                     className="border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-black cursor-pointer"
                   >
                     <option value="A to Z">Course: A to Z</option>
@@ -344,7 +341,7 @@ const CoursePage = () => {
               {/* SIDEBAR FILTERS */}
               <aside className={`
                 fixed inset-0 z-50 bg-white p-6 overflow-y-auto transition-transform duration-300
-                lg:static lg:z-0 lg:p-0 lg:w-64 lg:block lg:translate-x-0
+                lg:static lg:z-0 lg:px-1 lg:py-0 lg:w-64 lg:block lg:translate-x-0 lg:overflow-visible
                 ${mobileFilterOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
               `}>
                 {/* Mobile Drawer Close Header */}
@@ -387,7 +384,7 @@ const CoursePage = () => {
                                   setSelectedCourseType(opt.value);
                                   setMobileFilterOpen(false);
                                 }}
-                                className="w-4 h-4 border-gray-300 text-black focus:ring-black cursor-pointer"
+                                className="w-4 h-4 shrink-0 border-gray-300 text-black focus:ring-black cursor-pointer"
                               />
                               <span className={selectedCourseType === opt.value ? 'font-bold text-black' : 'font-normal'}>
                                 {opt.name}
@@ -417,7 +414,7 @@ const CoursePage = () => {
                                   setSelectedCategory(cat.value);
                                   setMobileFilterOpen(false);
                                 }}
-                                className="w-4 h-4 border-gray-300 text-black focus:ring-black cursor-pointer"
+                                className="w-4 h-4 shrink-0 border-gray-300 text-black focus:ring-black cursor-pointer"
                               />
                               <span className={selectedCategory === cat.value ? 'font-bold text-black' : 'font-normal'}>
                                 {cat.name}
@@ -447,7 +444,7 @@ const CoursePage = () => {
                                   setSelectedProgramLevel(prog.value);
                                   setMobileFilterOpen(false);
                                 }}
-                                className="w-4 h-4 border-gray-300 text-black focus:ring-black cursor-pointer"
+                                className="w-4 h-4 shrink-0 border-gray-300 text-black focus:ring-black cursor-pointer"
                               />
                               <span className={selectedProgramLevel === prog.value ? 'font-bold text-black' : 'font-normal'}>
                                 {prog.name}
@@ -465,7 +462,7 @@ const CoursePage = () => {
               </aside>
 
               {/* RESULTS CONTAINER */}
-              <div className="flex-1 w-full">
+              <div ref={courseResultsRef} className="flex-1 w-full">
                 {/* Section Header */}
                 <div className="mb-6 pb-2 border-b-2 border-black flex items-baseline justify-between">
                   <h2 className="text-3xl font-bold text-gray-900">
@@ -488,7 +485,7 @@ const CoursePage = () => {
                     {/* MOBILE VIEW (<768px): Ref 3 Horizontal Row Design */}
                     <div className="block md:hidden divide-y divide-gray-200 border-t border-b border-gray-200">
                       {visibleCourses.map((course) => (
-                        <div key={course.id}>
+                        <div key={course.id} data-course-motion-key={`${course.id}-mobile`}>
                           <Link
                             to={`/courses/${course.slug}`}
                             className="py-4 flex items-center gap-4 group cursor-pointer hover:bg-gray-50 transition-colors"
@@ -527,6 +524,7 @@ const CoursePage = () => {
                       {visibleCourses.map((course) => (
                         <div
                           key={course.id}
+                          data-course-motion-key={`${course.id}-desktop`}
                           className="relative group bg-black aspect-[3/4] overflow-hidden rounded-sm flex flex-col justify-end p-6 text-white border border-gray-200"
                         >
                           {/* Background Image */}
@@ -589,6 +587,39 @@ const CoursePage = () => {
           </div>
         </section>
 
+
+        {/* ========== MEET INSTRUCTOR SECTION ========== */}
+        <section className="w-full py-20 bg-gray-50">
+          <div className="content-container">
+            <div className="text-center mb-12">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">Meet Your Instructor</h2>
+              <p className="text-gray-600 text-sm font-light">Learn directly from business owner Sanu Lama</p>
+            </div>
+
+            <div className="mx-auto max-w-md">
+              <div className="bg-white border border-gray-200 rounded-sm overflow-hidden">
+                <div className="h-64 overflow-hidden bg-gray-200">
+                  <img
+                    src={instructor.image}
+                    alt={instructor.name}
+                    className="w-full h-full object-cover"
+                    width="400"
+                    height="256"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-1">{instructor.name}</h3>
+                  <p className="text-xs text-pink-600 font-bold mb-1 uppercase tracking-wider">{instructor.role}</p>
+                  <p className="text-xs text-gray-500 font-light mb-3">Experience: {instructor.exp}</p>
+                  <p className="text-xs text-gray-700 font-light leading-relaxed">{instructor.bio}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ========== GALLERY SECTION ========== */}
         <section className="w-full py-20 bg-white border-t border-b border-gray-100">
           <div className="content-container">
@@ -615,68 +646,7 @@ const CoursePage = () => {
           </div>
         </section>
 
-        {/* ========== MEET TRAINERS SECTION ========== */}
-        <section className="w-full py-20 bg-gray-50">
-          <div className="content-container">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">Meet Our Trainers</h2>
-              <p className="text-gray-600 text-sm font-light">Expert instructors with years of industry experience</p>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {trainers.map((trainer, idx) => (
-                <div key={idx} className="bg-white border border-gray-200 rounded-sm overflow-hidden">
-                  <div className="h-64 overflow-hidden bg-gray-200">
-                    <img
-                      src={trainer.image}
-                      alt={trainer.name}
-                      className="w-full h-full object-cover"
-                      width="400"
-                      height="256"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-1">{trainer.name}</h3>
-                    <p className="text-xs text-pink-600 font-bold mb-1 uppercase tracking-wider">{trainer.role}</p>
-                    <p className="text-xs text-gray-500 font-light mb-3">Experience: {trainer.exp}</p>
-                    <p className="text-xs text-gray-700 font-light leading-relaxed">{trainer.bio}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========== TESTIMONIALS SECTION ========== */}
-        <section className="w-full py-20 bg-white">
-          <div className="content-container">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 text-gray-900">What Our Students Say</h2>
-              <p className="text-gray-600 text-sm font-light">Genuine testimonials from our graduates</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonials.map((testimonial, idx) => (
-                <div key={idx} className="bg-gray-50 p-6 border border-gray-200">
-                  <div className="flex gap-1 mb-3">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <svg key={i} className="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2l-2.81 6.63L2 9.24l5.46 4.73L5.82 21 12 17.27z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="text-xs text-gray-700 font-light leading-relaxed mb-4 italic">"{testimonial.text}"</p>
-                  <div>
-                    <p className="text-sm font-bold text-gray-900">{testimonial.name}</p>
-                    <p className="text-xs text-gray-500">{testimonial.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />
