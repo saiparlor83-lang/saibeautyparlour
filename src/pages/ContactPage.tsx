@@ -61,7 +61,7 @@ const ContactPage = () => {
             <SEO
                 title="Contact Sai Beauty Parlour | Simara, Nepal"
                 description="Book an appointment or visit Sai Beauty Parlour at Airport Road, Gadhimai, Simara. Call +977 9811168383 or contact us via WhatsApp."
-                url="https://saibeautyparlour.com/contact"
+                url="https://saibeautyparlour.com.np/contact"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

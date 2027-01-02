@@ -43,7 +43,7 @@ const MakeupServicesPage = () => {
             <SEO
                 title="Professional Makeup Services | Sai Beauty Parlour"
                 description="Look stunning for every occasion with professional bridal makeup, party glam, reception looks, and HD makeup services at Sai Beauty Parlour in Simara."
-                url="https://saibeautyparlour.com/services/makeup"
+                url="https://saibeautyparlour.com.np/services/makeup"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

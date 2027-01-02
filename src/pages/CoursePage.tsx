@@ -227,7 +227,7 @@ const CoursePage = () => {
       <SEO
         title="Beauty & Beautician Training Courses | Sai Beauty Academy"
         description="Enroll in professional beautician courses at Sai Beauty Academy in Simara. Basic & Advanced beauty, HD makeup, bridal hair styling, skincare, nail art, and diploma programs."
-        url="https://saibeautyparlour.com/courses"
+        url="https://saibeautyparlour.com.np/courses"
       />
       {/* Header */}
       <NavBar />

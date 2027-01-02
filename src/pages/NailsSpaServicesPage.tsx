@@ -23,7 +23,7 @@ const NailsSpaServicesPage = () => {
             <SEO
                 title="Nails & Spa Services | Sai Beauty Parlour"
                 description="Pamper your hands and feet with professional manicures, pedicures, nail extensions, gel nail art, and body spa therapies at Sai Beauty Parlour in Simara."
-                url="https://saibeautyparlour.com/services/nails-spa"
+                url="https://saibeautyparlour.com.np/services/nails-spa"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

@@ -18,7 +18,7 @@ const SkincareServicesPage = () => {
             <SEO
                 title="Skincare & Facial Treatments | Sai Beauty Parlour"
                 description="Revitalize your skin with premium facials, deep cleanup, anti-aging therapies, skin whitening, and hydration treatments at Sai Beauty Parlour in Simara."
-                url="https://saibeautyparlour.com/services/skincare"
+                url="https://saibeautyparlour.com.np/services/skincare"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

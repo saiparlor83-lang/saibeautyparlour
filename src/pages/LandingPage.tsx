@@ -144,9 +144,9 @@ const LandingPage = () => {
         "@context": "https://schema.org",
         "@type": "BeautySalon",
         "name": "Sai Beauty Parlour",
-        "image": "https://saibeautyparlour.com/images/parlour_frontimg.jpeg",
-        "@id": "https://saibeautyparlour.com/#salon",
-        "url": "https://saibeautyparlour.com/",
+        "image": "https://saibeautyparlour.com.np/images/parlour_frontimg.jpeg",
+        "@id": "https://saibeautyparlour.com.np/#salon",
+        "url": "https://saibeautyparlour.com.np/",
         "telephone": "+977-9811168383",
         "email": "saiparlor83@gmail.com",
         "address": {
@@ -197,7 +197,7 @@ const LandingPage = () => {
             <SEO
                 title="Sai Beauty Parlour | Beauty Salon & Training Center in Simara, Nepal"
                 description="Premier beauty salon & training center in Simara, Nepal offering expert hair styling, bridal makeup, skincare therapies, nail spa services, and professional beautician courses."
-                url="https://saibeautyparlour.com/"
+                url="https://saibeautyparlour.com.np/"
             />
             <Helmet>
                 <script type="application/ld+json">

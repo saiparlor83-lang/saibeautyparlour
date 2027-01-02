@@ -53,7 +53,7 @@ const HairServicesPage = () => {
             <SEO
                 title="Hair Styling & Care Services | Sai Beauty Parlour"
                 description="Explore expert hair services at Sai Beauty Parlour in Simara, including precision haircuts, professional styling, hair coloring, balayage, rebonding, and nourishing treatments."
-                url="https://saibeautyparlour.com/services/hair"
+                url="https://saibeautyparlour.com.np/services/hair"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

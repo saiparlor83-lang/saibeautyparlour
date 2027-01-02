@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saibeautyparlour.com/sitemap.xml
+Sitemap: https://saibeautyparlour.com.np/sitemap.xml

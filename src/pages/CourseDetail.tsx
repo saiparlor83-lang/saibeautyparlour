@@ -88,7 +88,7 @@ export default function CourseDetail() {
     "provider": {
       "@type": "Organization",
       "name": "Sai Beauty Academy",
-      "sameAs": "https://saibeautyparlour.com/"
+      "sameAs": "https://saibeautyparlour.com.np/"
     }
   };
 
@@ -112,7 +112,7 @@ export default function CourseDetail() {
         title={`${course.title} | Sai Beauty Academy`}
         description={course.description}
         image={course.image}
-        url={`https://saibeautyparlour.com/courses/${course.slug}`}
+        url={`https://saibeautyparlour.com.np/courses/${course.slug}`}
       />
       <Helmet>
         <script type="application/ld+json">

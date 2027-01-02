@@ -2,179 +2,179 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Static Pages -->
   <url>
-    <loc>https://saibeautyparlour.com/</loc>
+    <loc>https://saibeautyparlour.com.np/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/about</loc>
+    <loc>https://saibeautyparlour.com.np/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/contact</loc>
+    <loc>https://saibeautyparlour.com.np/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/services/hair</loc>
+    <loc>https://saibeautyparlour.com.np/services/hair</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/services/skincare</loc>
+    <loc>https://saibeautyparlour.com.np/services/skincare</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/services/makeup</loc>
+    <loc>https://saibeautyparlour.com.np/services/makeup</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/services/nails-spa</loc>
+    <loc>https://saibeautyparlour.com.np/services/nails-spa</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/services/wedding</loc>
+    <loc>https://saibeautyparlour.com.np/services/wedding</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/gallery</loc>
+    <loc>https://saibeautyparlour.com.np/gallery</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses</loc>
+    <loc>https://saibeautyparlour.com.np/courses</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <!-- Course Detail Pages -->
   <url>
-    <loc>https://saibeautyparlour.com/courses/makeup-basic</loc>
+    <loc>https://saibeautyparlour.com.np/courses/makeup-basic</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/makeup-advanced</loc>
+    <loc>https://saibeautyparlour.com.np/courses/makeup-advanced</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/makeup-diploma</loc>
+    <loc>https://saibeautyparlour.com.np/courses/makeup-diploma</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/professional-makeup-artistry</loc>
+    <loc>https://saibeautyparlour.com.np/courses/professional-makeup-artistry</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/bridal-makeup</loc>
+    <loc>https://saibeautyparlour.com.np/courses/bridal-makeup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/party-event-makeup</loc>
+    <loc>https://saibeautyparlour.com.np/courses/party-event-makeup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/advanced-eye-makeup</loc>
+    <loc>https://saibeautyparlour.com.np/courses/advanced-eye-makeup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/hd-makeup</loc>
+    <loc>https://saibeautyparlour.com.np/courses/hd-makeup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/self-makeup</loc>
+    <loc>https://saibeautyparlour.com.np/courses/self-makeup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/professional-hair-styling</loc>
+    <loc>https://saibeautyparlour.com.np/courses/professional-hair-styling</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/bridal-hair-styling</loc>
+    <loc>https://saibeautyparlour.com.np/courses/bridal-hair-styling</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/hair-cutting</loc>
+    <loc>https://saibeautyparlour.com.np/courses/hair-cutting</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/hair-coloring</loc>
+    <loc>https://saibeautyparlour.com.np/courses/hair-coloring</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/hair-treatment</loc>
+    <loc>https://saibeautyparlour.com.np/courses/hair-treatment</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/hair-straightening-smoothening</loc>
+    <loc>https://saibeautyparlour.com.np/courses/hair-straightening-smoothening</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/professional-facial-skin-care</loc>
+    <loc>https://saibeautyparlour.com.np/courses/professional-facial-skin-care</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/advanced-skin-care</loc>
+    <loc>https://saibeautyparlour.com.np/courses/advanced-skin-care</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/facial-techniques</loc>
+    <loc>https://saibeautyparlour.com.np/courses/facial-techniques</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/cleanup-basic-skin-treatment</loc>
+    <loc>https://saibeautyparlour.com.np/courses/cleanup-basic-skin-treatment</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/manicure-pedicure</loc>
+    <loc>https://saibeautyparlour.com.np/courses/manicure-pedicure</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/nail-art</loc>
+    <loc>https://saibeautyparlour.com.np/courses/nail-art</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/gel-nail-art</loc>
+    <loc>https://saibeautyparlour.com.np/courses/gel-nail-art</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/threading-waxing</loc>
+    <loc>https://saibeautyparlour.com.np/courses/threading-waxing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/complete-beauty-salon-skills</loc>
+    <loc>https://saibeautyparlour.com.np/courses/complete-beauty-salon-skills</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://saibeautyparlour.com/courses/salon-management-customer-service</loc>
+    <loc>https://saibeautyparlour.com.np/courses/salon-management-customer-service</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

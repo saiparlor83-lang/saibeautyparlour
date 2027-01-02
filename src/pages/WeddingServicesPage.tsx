@@ -62,7 +62,7 @@ const WeddingServicesPage = () => {
             <SEO
                 title="Bridal & Wedding Beauty Packages | Sai Beauty Parlour"
                 description="Complete bridal packages at Sai Beauty Parlour in Simara. Expert wedding makeup, bridal hair styling, saree/dupatta draping, and pre-bridal skincare routines."
-                url="https://saibeautyparlour.com/services/wedding"
+                url="https://saibeautyparlour.com.np/services/wedding"
             />
             {/* Header */}
             <NavBar forceScrolled={true} />

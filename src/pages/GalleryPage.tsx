@@ -176,7 +176,7 @@ const Gallery = () => {
             <SEO
                 title="Photo Gallery | Sai Beauty Parlour"
                 description="Explore photos of our bridal makeup transformations, hair styling creations, and student training lab at Sai Beauty Parlour in Simara."
-                url="https://saibeautyparlour.com/gallery"
+                url="https://saibeautyparlour.com.np/gallery"
             />
             {/* Header */}
             <NavBar />

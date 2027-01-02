@@ -9,7 +9,7 @@ interface SEOProps {
   noindex?: boolean;
 }
 
-const DEFAULT_DOMAIN = "https://saibeautyparlour.com";
+const DEFAULT_DOMAIN = "https://saibeautyparlour.com.np";
 const DEFAULT_IMAGE = `${DEFAULT_DOMAIN}${imageUrl('parlour_frontimg.jpeg')}`;
 const DEFAULT_URL = `${DEFAULT_DOMAIN}/`;
 

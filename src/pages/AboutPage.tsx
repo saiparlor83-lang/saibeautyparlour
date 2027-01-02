@@ -64,7 +64,7 @@ const AboutPage = () => {
             <SEO
                 title="About Sai Beauty Parlour | Simara, Nepal"
                 description="Learn about Sai Beauty Parlour & Training Center in Simara. Discover our story, dedicated beauty professionals, salon values, and commitment to excellence."
-                url="https://saibeautyparlour.com/about"
+                url="https://saibeautyparlour.com.np/about"
             />
             <NavBar />
 
